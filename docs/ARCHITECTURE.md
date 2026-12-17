@@ -2,12 +2,12 @@
 
 ## 1. Principios rectores
 
-El proyecto conserva intacta la arquitectura aprobada en la Fase 00:
+El proyecto conserva intacta la arquitectura aprobada en las Fases 00 y 01 y la expande en Fase 02 con capas completas `domain/` y `data/` para los módulos con contratos reales (`auth` y `onboarding`):
 
 - **Feature-First:** organización por funcionalidades bajo `lib/features/<feature>/`.
-- **Clean Architecture progresiva:** separación clara entre presentación (`presentation/`), núcleo transversal (`core/`) y componentes compartidos (`shared/`), incorporando `domain/` y `data/` únicamente cuando exista lógica o fuente de datos real.
-- **MVVM + Riverpod 3:** estado inmutable expuesto por `Notifier` / `NotifierProvider` (`ThemeModeNotifier`, `ReduceTransparencyNotifier`, `WelcomeViewModel`, `DesignPreviewViewModel`).
-- **GoRouter:** enrutamiento declarativo con protección de ambiente en `PROD` (`enableDesignPreview: false` excluye la ruta `/design-preview` incluso ante navegación directa por URL).
+- **Clean Architecture:** separación estricta entre `domain/` (entidades, contratos y casos de uso puros), `data/` (DTOs, datasources, repositorios oficiales y simulador `DEV`) y `presentation/` (providers, ViewModels Riverpod y pantallas).
+- **MVVM + Riverpod 3:** `AuthController`, `OnboardingController`, `ThemeModeNotifier`, `ReduceTransparencyNotifier`, `WelcomeViewModel` y `DesignPreviewViewModel`.
+- **GoRouter con guardas reactivas:** enrutamiento declarativo conectado a `AuthState` mediante `resolveAppRedirect`, conservando la exclusión de `/design-preview` y simulaciones en `PROD`.
 
 ## 2. Estructura de carpetas (`lib/`)
 
@@ -22,15 +22,20 @@ lib/
 │       └── unknown_route_screen.dart
 ├── core/
 │   ├── config/
-│   │   ├── app_config.dart           # PROD deshabilita enableDesignPreview
+│   │   ├── app_config.dart           # PROD deshabilita enableDesignPreview y enableDevAuthSimulation
 │   │   ├── app_config_provider.dart
-│   │   └── app_environment.dart
+│   │   ├── app_environment.dart
+│   │   └── supabase_config.dart      # Configuracion externa via --dart-define
 │   ├── constants/
 │   │   └── app_constants.dart
 │   ├── errors/
 │   │   └── app_failure.dart
+│   ├── security/
+│   │   ├── input_sanitizers.dart     # Validacion de decimales es_CO, rangos corporales y telefono
+│   │   ├── secure_storage_service.dart
+│   │   └── supabase_secure_storage.dart
 │   ├── storage/
-│   │   └── appearance_preferences_repository.dart # Persistencia visual local
+│   │   └── appearance_preferences_repository.dart # Solo preferencia visual local
 │   └── theme/
 │       ├── app_colors.dart           # AppPalette + PzColorTheme (incluye warning/disabled)
 │       ├── app_glass_tokens.dart     # PzGlassTheme + PzGlassVariant (light/regular/elevated)
@@ -40,11 +45,19 @@ lib/
 │       ├── app_typography.dart       # Manrope + DM Sans locales
 │       └── theme_mode_provider.dart  # ThemeModeNotifier y ReduceTransparencyNotifier
 ├── features/
-│   ├── welcome/presentation/
-│   └── design_preview/presentation/
-│       ├── widgets/                  # Secciones modulares del catalogo
-│       ├── design_preview_screen.dart
-│       └── design_preview_view_model.dart
+│   ├── auth/
+│   │   ├── data/                     # DTOs, SupabaseAuthDatasource, repositorios Supabase y DEV
+│   │   ├── domain/                   # Entidades, AuthState, AuthRepository y casos de uso
+│   │   └── presentation/             # AuthController, providers y pantallas A02-A04 + AuthStatus
+│   ├── home/
+│   │   ├── data/                     # DevDemoHomeDashboardRepository y SupabaseHomeDashboardRepository
+│   │   ├── domain/                   # StudentDashboardSummary y contrato HomeDashboardRepository
+│   │   └── presentation/             # Shell 5 pestanas Liquid Glass, Dashboard S01 y subvistas
+│   ├── onboarding/
+│   │   ├── data/                     # Repositorios Supabase (pendiente backend) y simulado DEV
+│   │   ├── domain/                   # ConsentPolicy, InitialSurveyDraft y contrato OnboardingRepository
+│   │   └── presentation/             # OnboardingController, Consent, Profile, Survey 5p y Complete
+│   └── design_preview/presentation/  # Catalogo interno solo DEV (main_design_system.dart)
 ├── l10n/
 ├── shared/widgets/
 │   ├── buttons/pz_buttons.dart       # Terciario, destructivo, icono, FAB, vidrio, auth externo
@@ -56,12 +69,16 @@ lib/
 │   ├── design_system.dart            # Barrel central del sistema de diseno
 │   └── pz_*.dart                     # Widgets base de Fase 00 preservados por compatibilidad
 ├── main_dev.dart
+├── main_demo.dart                    # Demostracion DEV aislada con estudiante ficticio
+├── main_design_system.dart           # Catalogo interno Design System solo DEV
 └── main_prod.dart
 ```
 
-## 3. Decisiones clave de Fase 01
+## 3. Decisiones clave y Directiva Permanente (Fases 01–03)
 
-1. **Compatibilidad total con Fase 00:** todos los imports directos `lib/shared/widgets/pz_*.dart` continúan vigentes y se añade `design_system.dart` como punto único recomendado para nuevas pantallas.
-2. **Persistencia desacoplada:** `AppearancePreferencesRepository` separa la interfaz de almacenamiento de `SharedPreferences`, permitiendo pruebas deterministas con `InMemoryAppearancePreferencesRepository` y `SharedPreferences.setMockInitialValues`.
-3. **Restricción del catálogo en PROD:** en `AppConfig.prod()`, `enableDesignPreview` es `false`; el enrutador omite `/design-preview` y `WelcomeScreen` oculta el acceso al catálogo interno.
-4. **Cero acoplamiento a dominio del gimnasio:** ningún widget en `lib/shared/widgets/` depende de modelos de reservas, QR, rutinas o Supabase.
+1. **Compatibilidad total con Fase 00/01:** todos los componentes `Pz*` y `design_system.dart` se reutilizan en login, onboarding, dashboard `S01` y los cinco destinos principales sin duplicación de estilos.
+2. **Entrada directa al Login y apariencia desacoplada:** sin sesión activa la app inicia directamente en `LoginScreen` (`/auth/login`) sin bienvenida intermedia ni cinta `DEBUG`. El Dashboard `S01` ofrece un icono compacto de sol/luna y `Perfil` concentra las opciones completas de apariencia (`ThemeMode` y transparencia reducida).
+3. **Navegación inferior permanente en Shell único:** `StatefulShellRoute.indexedStack` implementa los cinco destinos oficiales (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`) compartiendo `PzFloatingBottomNav`. Las fases 04–07 evolucionan estas mismas vistas sin crear dashboards independientes.
+4. **Persistencia segregada por sensibilidad:** `SharedPreferences` persiste únicamente apariencia visual (`ThemeMode` y transparencia reducida); sesiones OAuth y verificadores PKCE utilizan exclusivamente `FlutterSecureStorage`.
+5. **Aislamiento de ambientes (`PROD` vs `DEV`):** `AppConfig.prod()` deshabilita `enableDesignPreview`, `demoMode` y `enableDevAuthSimulation` (incluso ante `dart-define` o navegación directa). `main_demo.dart` y `main_design_system.dart` son exclusivos de `DEV`.
+6. **Control de acceso fail-closed:** un error al consultar roles o un perfil inactivo siempre deniega rutas operativas; nunca se infiere el rol desde el dominio del correo.

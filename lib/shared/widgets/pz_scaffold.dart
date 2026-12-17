@@ -55,10 +55,47 @@ class PzScaffold extends ConsumerWidget {
         bottom: bottomNavigationBar == null,
         child: Column(
           children: <Widget>[
-            if (config.showDevBanner)
+            if (config.demoMode && config.enableDevAuthSimulation)
+              _DevEnvironmentStrip(label: l10n.demoModeBanner)
+            else if (config.showDevBanner)
               _DevEnvironmentStrip(label: l10n.envDevBanner),
             Expanded(child: content),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pie fijo accesible dentro de SafeArea para acciones principales sin recortes
+/// detras de la barra gestual de Android.
+class PzBottomActionDock extends StatelessWidget {
+  const PzBottomActionDock({required this.child, this.padding, super.key});
+
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final PzColorTheme colors = context.pzColors;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.background,
+        border: Border(top: BorderSide(color: colors.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding:
+              padding ??
+              const EdgeInsets.fromLTRB(
+                AppSpacing.screenHorizontal,
+                AppSpacing.s12,
+                AppSpacing.screenHorizontal,
+                AppSpacing.s16,
+              ),
+          child: child,
         ),
       ),
     );

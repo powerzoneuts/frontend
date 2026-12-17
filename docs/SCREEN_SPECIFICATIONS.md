@@ -1,6 +1,6 @@
 # Especificaciones de Pantallas (Referencia UX/UI Hatchable)
 
-> **Importante:** Las veinte pantallas listadas en este documento provienen del prototipo oficial en Hatchable (`proj_i9Rh6GBBA83J`, v15) y constituyen **referencias UX/UI para fases futuras**. Ninguna de estas pantallas funcionales ha sido implementada durante las Fases 00 y 01. En Fase 01 únicamente existen `/welcome` y el catálogo interno de desarrollo `/design-preview` (*PowerZone Design System*, restringido en `PROD`).
+> **Estado actual (Fase 03):** Conforme a la Directiva Permanente, `LoginScreen` (`/auth/login`) consolida la identidad `A01/A02` como pantalla inicial directa al no existir sesión válida. Además se implementó el **Dashboard principal `S01` (`/home`)** y la **navegación inferior permanente Liquid Glass de 5 destinos** (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`, junto a las vistas secundarias `/routines` y `/progress`), sustituyendo el destino provisional anterior. Los módulos funcionales de `S02`–`S10`, `T01`–`T03` y la integración real de Bloque 02-B pertenecen a fases posteriores/pendientes.
 
 ---
 
@@ -31,15 +31,15 @@
 
 ---
 
-## 2. Navegación principal futura del estudiante
+## 2. Navegación principal permanente del estudiante
 
-Implementada en Fase 01 como componente reutilizable `PzFloatingBottomNav` (con selección simulada únicamente dentro del catálogo de diseño; su integración funcional corresponde a la Fase 03):
+Integrada funcionalmente en **Fase 03** mediante `StatefulShellRoute.indexedStack` y `PzFloatingBottomNav`:
 
-1. **Inicio** (`S01`)
-2. **Acceso** (`S02` / `S03` / `S04`)
-3. **Horarios** (`S05` / `S06` / `S07`)
-4. **Avisos** (`S11`)
-5. **Perfil** (`S12`)
+1. **Inicio** (`/home` — Dashboard `S01` definitivo con saludo, acceso al gimnasio, próxima reserva, rutinas/progreso, novedades, campana de avisos e icono compacto sol/luna)
+2. **Acceso** (`/access` — preparado para `S02`–`S04` en Fase 04)
+3. **Horarios** (`/schedules` — preparado para `S05`–`S07` en Fase 05)
+4. **Avisos** (`/notices` — filtro `Todos` / `No leídos`, preparado para `S11` completo en Fase 07)
+5. **Perfil** (`/profile` — datos institucionales verificados, configuración completa de apariencia + transparencia reducida y cierre de sesión, preparado para `S12` completo en Fase 07)
 
 ---
 
@@ -48,12 +48,11 @@ Implementada en Fase 01 como componente reutilizable `PzFloatingBottomNav` (con 
 1. **Autenticación institucional exclusiva (Microsoft Entra ID + Supabase Auth):**
    - Hatchable incluye pantallas simuladas de correo/contraseña (`A02`), registro independiente (`A03`) y recuperación de contraseña (`A04`).
    - Por decisión técnica obligatoria, el registro e inicio de sesión reales se harán **exclusivamente mediante Microsoft Entra ID y Supabase Auth** (`@correo.uts.edu.co` para estudiantes, `@uts.edu.co` para personal), validando tenant institucional y reglas autorizadas del backend.
-   - En la **Fase 02** las pantallas `A02`, `A03` y `A04` deberán adaptarse conservando la identidad visual de Hatchable, **sustituyendo los formularios de contraseña, registro independiente y recuperación propia por el acceso institucional Microsoft** (para lo cual en Fase 01 se preparó únicamente el botón visual genérico `PzExternalAuthButton`, sin conexión).
-   - El primer acceso podrá activar el onboarding correspondiente al rol; accesos posteriores restaurarán la sesión válida.
-   - La configuración y credenciales institucionales de Microsoft Entra ID permanecen pendientes de verificación con Sistemas UTS.
+   - Implementado en **Fase 02**: `A01` definitiva (`WelcomeScreen`), `A02` adaptada (`LoginScreen` con `Continuar con Microsoft` mediante `PzExternalAuthButton`, sin campos de correo/contraseña ni *Recordarme*), `A03` adaptada (`FirstAccessInfoScreen` informativa que inicia el mismo flujo Microsoft) y `A04` adaptada (`AccessHelpScreen` orientada a soporte Microsoft 365 y Sistemas UTS, sin correos de recuperación desde Supabase).
+   - El Bloque 02-B (credenciales reales Microsoft Entra ID + Supabase Auth) permanece pendiente de verificación con Sistemas UTS.
 2. **Obtención segura de roles:**
    - Los roles (`Estudiante`, `Entrenador`, `Administrador`) deberán obtenerse exclusivamente desde `public.user_roles` (relacionados con `public.profiles` y `public.roles`), **nunca** desde `user_metadata` ni selección manual en Flutter.
 3. **Encuesta inicial de entrenamiento:**
-   - Deberá diseñarse en la Fase 02 con los componentes del Design System (`PzTextField`, `PzSegmentedControl`, `PzDropdownField`, etc.).
+   - Implementada en **Fase 02** (`/onboarding/survey`) con 5 pasos guiados, validaciones colombianas de coma/punto y referencia IMC no diagnóstica, reutilizando los componentes de `design_system.dart`.
 4. **Dashboard administrativo web (Administrador):**
    - Corresponde a la **Fase 08** y reutilizará la identidad cromática y tipográfica de UTS POWER ZONE adaptada a web.

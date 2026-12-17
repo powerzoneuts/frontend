@@ -18,23 +18,22 @@
 
 ## 4. Decisión obligatoria de autenticación institucional futura
 
-- El inicio de sesión y registro institucional se realizarán **exclusivamente mediante Microsoft Entra ID + Supabase Auth** (sin implementar aún en Fase 01).
+- El inicio de sesión y registro institucional se realizan **exclusivamente mediante Microsoft Entra ID + Supabase Auth** (adaptador PKCE preparado en Fase 02; Bloque 02-B pendiente de credenciales reales).
 - Dominios institucionales previstos: `@correo.uts.edu.co` (estudiantes) y `@uts.edu.co` (personal). El dominio por sí solo no es autorización suficiente; deberá validarse el tenant institucional y las reglas autorizadas del backend.
 - El primer acceso mediante Microsoft podrá activar el onboarding correspondiente al rol; los accesos posteriores restaurarán la sesión válida.
 - Los roles deberán obtenerse de `public.user_roles` (relacionados con `public.profiles` y `public.roles`), nunca desde `user_metadata` ni selección manual en Flutter.
 - No se implementará registro independiente por contraseña, recuperación propia de contraseñas ni captura de contraseñas institucionales en Flutter.
 - Las credenciales y configuración institucional de Microsoft Entra ID están pendientes de verificación con Sistemas UTS.
 
-## 5. Estado actual (Fase 01)
+## 5. Estado actual (Fase 03 — Inicio y Navegación Principal)
 
-La **Fase 01 — Design System & Liquid Glass** construye sobre la Fase 00 aprobada:
+Sobre las Fases 00, 01 (`5ce3811`) y 02 Bloque 02-A, la **Fase 03** aplica la **Directiva Permanente de Desarrollo Frontend**:
 
-- Biblioteca centralizada de componentes `Pz*` (botones, formularios, tarjetas, superficies, navegación flotante Liquid Glass, barra superior, diálogos, hojas inferiores, menús contextuales, avisos superpuestos, feedback y estados alternativos).
-- Material *Fresh Apple Liquid Glass* con variantes `light`, `regular` y `elevated`, alto contraste y transparencia reducida.
-- Persistencia local ligera de apariencia (`ThemeMode` y transparencia reducida) con `shared_preferences`.
-- Catálogo interactivo **PowerZone Design System** en `/design-preview` (restringido en `PROD` cuando `enableDesignPreview` es `false`).
-- Corrección de truncamiento en galería cromática y verificación de flavor `PROD`.
-- Identificador Android (`co.edu.uts.powerzone.app` / `.dev`) aún **provisional**.
+- Inicio directo en `LoginScreen` (`/auth/login`) al no existir sesión válida (sin bienvenida intermedia, sin cinta `DEBUG` y sin selectores de apariencia en autenticación).
+- Restauración de sesión / acceso posterior directo al **Dashboard `S01` (`/home`)** cuando el onboarding ya fue completado; flujo guiado de consentimiento, perfil (teléfono editable únicamente) y encuesta de 5 preguntas en primer ingreso.
+- **Dashboard `S01` definitivo** con saludo personalizado, identidad PowerZone, botón sol/luna para alternar claro/oscuro, campana de avisos, acceso principal al gimnasio, próxima reserva, accesos a rutinas/progreso y novedades institucionales.
+- **Navegación inferior permanente Liquid Glass** de 5 destinos (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`), con opciones completas de apariencia en `Perfil`.
+- El Bloque 02-B (credenciales reales Supabase/Microsoft Entra ID y verificación de BD/RLS) permanece pendiente de provisión administrativa.
 
 ## 6. Stack tecnológico
 
@@ -46,12 +45,14 @@ La **Fase 01 — Design System & Liquid Glass** construye sobre la Fase 00 aprob
 | Navegación | `go_router` (`^18.2.0`) |
 | Localización | `flutter_localizations` + `intl` (`^0.20.3`) |
 | Componentes UI base | `material_ui` (`^1.13.0`) |
-| Persistencia visual local | `shared_preferences` (`^2.5.6`) |
-| Calidad estática | `flutter_lints` (`^6.0.0`) |
+| `Persistencia visual local` | `shared_preferences` (`^2.5.6`) |
+| `Backend / Auth SDK` | `supabase_flutter` (`^2.18.5`) |
+| `Almacenamiento seguro` | `flutter_secure_storage` (`^11.2.0`) |
+| `Calidad estática` | `flutter_lints` (`^6.0.0`) |
 | Plataforma inicial | Android (API 26+ / Android 8.0+) |
 
 ## 7. Referencias oficiales
 
 - **Prototipo UX/UI (Hatchable):** `https://uts-power-zone-uxui.hatchable.site/` (`proj_i9Rh6GBBA83J`, v15).
-- **Tablero Trello:** `https://trello.com/b/yHPZxD88/powerzoneuts` (`ARQ-07` y `DEV-01` cerradas; `UX-05` activa).
+- **Tablero Trello:** `https://trello.com/b/yHPZxD88/powerzoneuts` (`ARQ-07`, `DEV-01` y `UX-05` cerradas; `RF-01`, `RF-02`, `RF-04`, `RF-05` activas y `RF-03` en conciliación).
 - **Repositorio GitHub:** `https://github.com/powerzoneuts/frontend`.

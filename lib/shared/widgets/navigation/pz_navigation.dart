@@ -210,23 +210,33 @@ class PzFloatingBottomNav extends StatelessWidget {
         child: useGlass
             ? PzGlassSurface(
                 variant: PzGlassVariant.elevated,
-                borderRadius: AppSpacing.radiusXl,
+                borderRadius: 32,
+                tintColor: Theme.of(context).brightness == Brightness.dark
+                    ? colors.brandSecondary
+                    : AppPalette.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.s8,
-                  vertical: AppSpacing.s8,
+                  vertical: 6,
                 ),
                 child: barContent,
               )
             : DecoratedBox(
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+                  borderRadius: BorderRadius.circular(32),
                   border: Border.all(color: colors.border),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: AppPalette.night.withValues(alpha: 0.08),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.s8,
-                    vertical: AppSpacing.s8,
+                    vertical: 6,
                   ),
                   child: barContent,
                 ),
@@ -254,12 +264,15 @@ class _NavDestinationItem extends StatelessWidget {
     final PzColorTheme colors = context.pzColors;
     final TextTheme textTheme = Theme.of(context).textTheme;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color pillBg = isDark
-        ? colors.brandHighlight.withValues(alpha: 0.18)
-        : colors.successContainer.withValues(alpha: 0.85);
     final Color activeColor = isDark
         ? colors.brandHighlight
         : colors.brandPrimary;
+    final Color capsuleStart = isDark
+        ? colors.brandHighlight.withValues(alpha: 0.24)
+        : colors.brandPrimary.withValues(alpha: 0.14);
+    final Color capsuleEnd = isDark
+        ? colors.brandSecondary.withValues(alpha: 0.18)
+        : colors.successContainer.withValues(alpha: 0.90);
 
     final String semanticText = destination.badgeCount > 0
         ? '${destination.label}, ${destination.badgeCount} avisos'
@@ -271,31 +284,51 @@ class _NavDestinationItem extends StatelessWidget {
       label: semanticText,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(24),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppSpacing.minTouchTarget,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+          constraints: const BoxConstraints(minHeight: 54),
+          child: AnimatedContainer(
+            duration: duration,
+            curve: AppMotion.standardCurve,
+            margin: const EdgeInsets.symmetric(horizontal: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              gradient: selected
+                  ? LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[capsuleStart, capsuleEnd],
+                    )
+                  : null,
+              border: selected
+                  ? Border.all(
+                      color: isDark
+                          ? colors.brandHighlight.withValues(alpha: 0.42)
+                          : AppPalette.white.withValues(alpha: 0.92),
+                      width: 1.1,
+                    )
+                  : null,
+              boxShadow: selected
+                  ? <BoxShadow>[
+                      BoxShadow(
+                        color: activeColor.withValues(
+                          alpha: isDark ? 0.18 : 0.10,
+                        ),
+                        blurRadius: 12,
+                        offset: const Offset(0, 3),
+                      ),
+                    ]
+                  : null,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                AnimatedContainer(
+                AnimatedScale(
+                  scale: selected ? 1.06 : 1.0,
                   duration: duration,
                   curve: AppMotion.standardCurve,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s12,
-                    vertical: AppSpacing.s4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected ? pillBg : Colors.transparent,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                    border: selected
-                        ? Border.all(color: activeColor.withValues(alpha: 0.25))
-                        : null,
-                  ),
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: <Widget>[
@@ -303,12 +336,12 @@ class _NavDestinationItem extends StatelessWidget {
                         selected
                             ? (destination.selectedIcon ?? destination.icon)
                             : destination.icon,
-                        size: 21,
+                        size: 22,
                         color: selected ? activeColor : colors.textSecondary,
                       ),
                       if (destination.badgeCount > 0)
                         Positioned(
-                          right: -7,
+                          right: -8,
                           top: -4,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -319,6 +352,12 @@ class _NavDestinationItem extends StatelessWidget {
                               color: colors.accentWine,
                               borderRadius: BorderRadius.circular(
                                 AppSpacing.radiusPill,
+                              ),
+                              border: Border.all(
+                                color: isDark
+                                    ? AppPalette.darkSurface
+                                    : AppPalette.white,
+                                width: 1,
                               ),
                             ),
                             child: Text(
@@ -336,7 +375,7 @@ class _NavDestinationItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(

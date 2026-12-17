@@ -550,6 +550,8 @@ class PzAvatar extends StatelessWidget {
     this.size = 44,
     this.semanticLabel,
     this.useWineTone = true,
+    this.backgroundColor,
+    this.foregroundColor,
     super.key,
   });
 
@@ -557,14 +559,20 @@ class PzAvatar extends StatelessWidget {
   final double size;
   final String? semanticLabel;
   final bool useWineTone;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
     final PzColorTheme colors = context.pzColors;
-    final Color bg = useWineTone
-        ? colors.accentWine.withValues(alpha: 0.16)
-        : colors.surfaceSubtle;
-    final Color fg = useWineTone ? colors.accentWine : colors.brandHighlight;
+    final Color bg =
+        backgroundColor ??
+        (useWineTone
+            ? colors.accentWine.withValues(alpha: 0.16)
+            : colors.surfaceSubtle);
+    final Color fg =
+        foregroundColor ??
+        (useWineTone ? colors.accentWine : colors.brandHighlight);
 
     return Semantics(
       label: semanticLabel ?? 'Avatar $initials',
@@ -617,6 +625,142 @@ class PzDivider extends StatelessWidget {
         ),
         const Expanded(child: Divider()),
       ],
+    );
+  }
+}
+
+/// Elemento compacto mostrado en encabezados institucionales sobre gradiente.
+@immutable
+class PzHeroChipItem {
+  const PzHeroChipItem({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+}
+
+/// Encabezado compacto de perfil institucional reutilizado en onboarding y Perfil.
+class PzInstitutionalProfileHeader extends StatelessWidget {
+  const PzInstitutionalProfileHeader({
+    required this.initials,
+    required this.fullName,
+    required this.email,
+    this.chips = const <PzHeroChipItem>[],
+    this.footnote,
+    super.key,
+  });
+
+  final String initials;
+  final String fullName;
+  final String email;
+  final List<PzHeroChipItem> chips;
+  final String? footnote;
+
+  @override
+  Widget build(BuildContext context) {
+    final PzColorTheme colors = context.pzColors;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: <Color>[
+              colors.heroStart,
+              colors.heroMiddle,
+              colors.heroEnd,
+            ],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.s20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  PzAvatar(
+                    initials: initials,
+                    size: 54,
+                    backgroundColor: AppPalette.cream,
+                    foregroundColor: AppPalette.forest,
+                  ),
+                  const SizedBox(width: AppSpacing.s16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        PzText(
+                          fullName,
+                          variant: PzTextVariant.headline,
+                          color: AppPalette.smokeWhite,
+                        ),
+                        const SizedBox(height: AppSpacing.s4),
+                        PzText(
+                          email,
+                          variant: PzTextVariant.bodySecondary,
+                          color: AppPalette.smokeWhite.withValues(alpha: 0.84),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (chips.isNotEmpty) ...<Widget>[
+                const SizedBox(height: AppSpacing.s16),
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  runSpacing: AppSpacing.s8,
+                  children: chips
+                      .map(
+                        (PzHeroChipItem chip) => Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.s12,
+                            vertical: AppSpacing.s4 + 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppPalette.white.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusPill,
+                            ),
+                            border: Border.all(
+                              color: AppPalette.white.withValues(alpha: 0.24),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                chip.icon,
+                                size: 15,
+                                color: AppPalette.cream,
+                              ),
+                              const SizedBox(width: AppSpacing.s4 + 2),
+                              PzText(
+                                chip.label,
+                                variant: PzTextVariant.metadata,
+                                color: AppPalette.smokeWhite,
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ],
+              if (footnote != null) ...<Widget>[
+                const SizedBox(height: AppSpacing.s12),
+                PzText(
+                  footnote!,
+                  variant: PzTextVariant.metadata,
+                  color: AppPalette.smokeWhite.withValues(alpha: 0.78),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

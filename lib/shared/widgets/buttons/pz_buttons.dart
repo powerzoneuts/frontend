@@ -432,6 +432,62 @@ class PzGlassButton extends StatelessWidget {
   }
 }
 
+/// Emblema cuadrado oficial de cuatro colores de Microsoft para acceso institucional.
+class PzMicrosoftLogo extends StatelessWidget {
+  const PzMicrosoftLogo({this.size = 20, super.key});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final double gap = (size * 0.1).clamp(1.5, 3.0);
+    final double tile = (size - gap) / 2;
+
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              SizedBox(
+                width: tile,
+                height: tile,
+                child: const ColoredBox(color: Color(0xFFF25022)),
+              ),
+              SizedBox(width: gap),
+              SizedBox(
+                width: tile,
+                height: tile,
+                child: const ColoredBox(color: Color(0xFF7FBA00)),
+              ),
+            ],
+          ),
+          SizedBox(height: gap),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              SizedBox(
+                width: tile,
+                height: tile,
+                child: const ColoredBox(color: Color(0xFF00A4EF)),
+              ),
+              SizedBox(width: gap),
+              SizedBox(
+                width: tile,
+                height: tile,
+                child: const ColoredBox(color: Color(0xFFFFB900)),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Boton visual generico para inicio de sesion con proveedor externo.
 ///
 /// Componente puramente visual del Design System; en Fase 01 no ejecuta

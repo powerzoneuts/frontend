@@ -80,7 +80,7 @@
 | `PzIconButton` | Acción icónica circular `48×48 dp` | `icon`, `tooltip`, `onPressed`, `useGlass`, `isSelected` | Sólido / Glass / Seleccionado | `tooltip` obligatorio para lector de pantalla |
 | `PzFloatingActionButton` | Botón flotante de acción | `icon`, `tooltip`, `onPressed`, `label`, `useGlass` | Compacto / Extendido / Glass | Máximo uno por pantalla |
 | `PzGlassButton` | Botón interactivo Liquid Glass | `label`, `onPressed`, `icon`, `variant`, `isLoading` | `light`, `regular`, `elevated` | Reservar para acciones sobre fondos con profundidad |
-| `PzExternalAuthButton` | Botón genérico para proveedor externo | `label`, `onPressed`, `helperCaption`, `isLoading` | Normal, carga, deshabilitado | **Solo visual en Fase 01; sin conexión Microsoft** |
+| `PzExternalAuthButton` | Botón genérico para proveedor externo | `label`, `onPressed`, `helperCaption`, `isLoading` | Normal, carga, deshabilitado | En Fase 02 conectado en `LoginScreen` (`A02`) al adaptador Microsoft Entra ID (`OAuthProvider.azure`) |
 
 ### 5.4 Formularios y controles (Terminados)
 
@@ -115,6 +115,6 @@
 
 ### 5.6 Estado de avance y diferencias frente a Hatchable
 
-- **Terminados (Fase 01):** Todos los componentes listados en 5.1–5.5 y el catálogo interactivo **PowerZone Design System** (`/design-preview`).
+- **Terminados (Fases 01–02):** Todos los componentes listados en 5.1–5.5, el catálogo interactivo **PowerZone Design System** (`/design-preview` solo en `DEV`), las pantallas `A01`–`A04` adaptadas y los flujos visuales de onboarding.
 - **Adaptaciones para Android:** Los botones y controles de Hatchable que en el simulador web imitan el centro de control o bloqueo de iOS **no** se incorporaron como funciones de PowerZone; la barra inferior `PzFloatingBottomNav` incorpora `SafeArea` y margen inferior compatible con la navegación gestual de Android, y `AppTypography` utiliza `Manrope` y `DM Sans` reales en lugar de simular fuentes propietarias.
-- **Pendientes (Fases 02+):** Pantallas funcionales de autenticación Microsoft Entra ID, encuesta inicial, QR dinámico, geolocalización, horarios/reservas, rutinas, comunicados, perfil y dashboard web.
+- **Pendientes (Fases 03+):** Inicio y navegación funcional (`S01`), QR dinámico (`S02`–`S04`), geolocalización, horarios/reservas (`S05`–`S07`), rutinas (`S08`–`S10`), comunicados (`S11`, `T01`–`T03`), perfil operativo (`S12`) y dashboard web.

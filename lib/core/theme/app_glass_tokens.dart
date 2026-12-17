@@ -74,32 +74,32 @@ class PzGlassTheme extends ThemeExtension<PzGlassTheme> {
   final bool isDark;
 
   static const PzGlassTheme light = PzGlassTheme(
-    blurSigma: 14,
-    surfaceOpacity: 0.78,
-    fillStart: Color(0xD4FFFFFF),
-    fillEnd: Color(0x99F2F7F3),
-    borderColor: Color(0xEBFFFFFF),
-    specularColor: Color(0xB3FFFFFF),
-    shadowColor: Color(0x16173F35),
-    shadowBlurRadius: 22,
-    shadowOffsetY: 8,
+    blurSigma: 20,
+    surfaceOpacity: 0.68,
+    fillStart: Color(0xB8FFFFFF),
+    fillEnd: Color(0x7AEAF2EC),
+    borderColor: Color(0xFAFFFFFF),
+    specularColor: Color(0xE6FFFFFF),
+    shadowColor: Color(0x220D2230),
+    shadowBlurRadius: 26,
+    shadowOffsetY: 10,
     borderRadius: AppSpacing.radiusLg,
-    borderWidth: 1.0,
+    borderWidth: 1.2,
     isDark: false,
   );
 
   static const PzGlassTheme dark = PzGlassTheme(
-    blurSigma: 14,
-    surfaceOpacity: 0.14,
-    fillStart: Color(0x28FFFFFF),
-    fillEnd: Color(0x16173F35),
-    borderColor: Color(0x36EDF5ED),
-    specularColor: Color(0x38FFFFFF),
-    shadowColor: Color(0x42000000),
-    shadowBlurRadius: 24,
+    blurSigma: 20,
+    surfaceOpacity: 0.22,
+    fillStart: Color(0x3DFFFFFF),
+    fillEnd: Color(0x1E173F35),
+    borderColor: Color(0x52EDF5ED),
+    specularColor: Color(0x66FFFFFF),
+    shadowColor: Color(0x66000000),
+    shadowBlurRadius: 28,
     shadowOffsetY: 10,
     borderRadius: AppSpacing.radiusLg,
-    borderWidth: 1.0,
+    borderWidth: 1.2,
     isDark: true,
   );
 
@@ -117,9 +117,9 @@ class PzGlassTheme extends ThemeExtension<PzGlassTheme> {
     };
 
     final double alphaBoost = switch (variant) {
-      PzGlassVariant.light => isDark ? 0.85 : 0.78,
+      PzGlassVariant.light => isDark ? 0.85 : 0.80,
       PzGlassVariant.regular => 1.0,
-      PzGlassVariant.elevated => isDark ? 1.25 : 1.08,
+      PzGlassVariant.elevated => isDark ? 1.25 : 1.06,
     };
 
     Color resolvedStart = fillStart;

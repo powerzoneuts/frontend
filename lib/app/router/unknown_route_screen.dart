@@ -36,7 +36,7 @@ class UnknownRouteScreen extends StatelessWidget {
           PzPrimaryButton(
             label: l10n.unknownRouteAction,
             icon: Icons.home_outlined,
-            onPressed: () => context.go(AppRoutes.welcome),
+            onPressed: () => context.go(AppRoutes.login),
           ),
         ],
       ),

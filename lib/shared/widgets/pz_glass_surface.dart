@@ -22,6 +22,11 @@ class PzGlassSurface extends ConsumerWidget {
     this.highContrast = false,
     this.reduceTransparency,
     this.tintColor,
+    this.fillStartOverride,
+    this.fillEndOverride,
+    this.borderColorOverride,
+    this.specularColorOverride,
+    this.solidFillColorOverride,
     super.key,
   });
 
@@ -33,6 +38,11 @@ class PzGlassSurface extends ConsumerWidget {
   final bool highContrast;
   final bool? reduceTransparency;
   final Color? tintColor;
+  final Color? fillStartOverride;
+  final Color? fillEndOverride;
+  final Color? borderColorOverride;
+  final Color? specularColorOverride;
+  final Color? solidFillColorOverride;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,6 +56,17 @@ class PzGlassSurface extends ConsumerWidget {
       reduceTransparency: resolvedReduceTransparency,
       tintColor: tintColor,
     );
+
+    final Color resolvedStart = resolvedReduceTransparency
+        ? (solidFillColorOverride ?? style.fillStart)
+        : (fillStartOverride ?? style.fillStart);
+    final Color resolvedEnd = resolvedReduceTransparency
+        ? (solidFillColorOverride ?? style.fillEnd)
+        : (fillEndOverride ?? style.fillEnd);
+    final Color resolvedBorder = resolvedReduceTransparency
+        ? style.borderColor
+        : (borderColorOverride ?? style.borderColor);
+    final Color resolvedSpecular = specularColorOverride ?? style.specularColor;
 
     final double radius = borderRadius ?? style.borderRadius;
     final BorderRadius resolvedRadius = BorderRadius.circular(radius);
@@ -64,13 +85,19 @@ class PzGlassSurface extends ConsumerWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: <Color>[style.fillStart, style.fillEnd],
+          stops: const <double>[0.0, 0.45, 1.0],
+          colors: <Color>[
+            resolvedStart,
+            Color.lerp(resolvedStart, resolvedEnd, 0.45)!,
+            resolvedEnd,
+          ],
         ),
-        border: Border.all(color: style.borderColor, width: style.borderWidth),
+        border: Border.all(color: resolvedBorder, width: style.borderWidth),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: style.shadowColor,
             blurRadius: style.shadowBlurRadius,
+            spreadRadius: -2,
             offset: Offset(0, style.shadowOffsetY),
           ),
         ],
@@ -81,15 +108,36 @@ class PzGlassSurface extends ConsumerWidget {
             top: 0,
             left: AppSpacing.s16,
             right: AppSpacing.s16,
-            child: Container(
-              height: 1,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: <Color>[
-                    style.specularColor.withValues(alpha: 0),
-                    style.specularColor,
-                    style.specularColor.withValues(alpha: 0),
-                  ],
+            child: IgnorePointer(
+              child: Container(
+                height: 1.5,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: <Color>[
+                      resolvedSpecular.withValues(alpha: 0),
+                      resolvedSpecular,
+                      resolvedSpecular.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            left: AppSpacing.s24,
+            right: AppSpacing.s24,
+            child: IgnorePointer(
+              child: Container(
+                height: 1,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: <Color>[
+                      resolvedSpecular.withValues(alpha: 0),
+                      resolvedSpecular.withValues(alpha: 0.42),
+                      resolvedSpecular.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),

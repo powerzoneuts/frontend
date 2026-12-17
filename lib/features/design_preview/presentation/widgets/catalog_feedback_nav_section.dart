@@ -283,7 +283,7 @@ class CatalogFeedbackAndNavSection extends ConsumerWidget {
               if (context.canPop()) {
                 context.pop();
               } else {
-                context.go(AppRoutes.welcome);
+                context.go(AppRoutes.login);
               }
             },
           ),

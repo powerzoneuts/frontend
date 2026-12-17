@@ -21,7 +21,7 @@ class PowerZoneApp extends ConsumerWidget {
 
     return MaterialApp.router(
       title: config.appTitle,
-      debugShowCheckedModeBanner: config.environment.isDev,
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,

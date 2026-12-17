@@ -37,10 +37,12 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "UTS POWER ZONE (DEV)")
+            manifestPlaceholders["authRedirectScheme"] = "co.edu.uts.powerzone.app.dev"
         }
         create("prod") {
             dimension = "environment"
             resValue("string", "app_name", "UTS POWER ZONE")
+            manifestPlaceholders["authRedirectScheme"] = "co.edu.uts.powerzone.app"
         }
     }
 

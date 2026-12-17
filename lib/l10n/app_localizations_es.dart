@@ -229,13 +229,274 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unknownRouteMessage =>
-      'La ruta solicitada no está registrada en esta fase de fundamentos.';
+      'La sección solicitada no está disponible o no existe.';
 
   @override
   String get unknownRouteAction => 'Volver al inicio';
 
   @override
   String get backButtonSemantics => 'Regresar';
+
+  @override
+  String get a01HeroDescription =>
+      'Acceso al gimnasio, horarios y comunicación institucional en un solo lugar.';
+
+  @override
+  String get a01PrimaryCta => 'Continuar';
+
+  @override
+  String get a01InfoLink => 'Privacidad y uso de datos';
+
+  @override
+  String get a01InfoModalTitle => 'Privacidad y acceso institucional';
+
+  @override
+  String get a01InfoModalBody =>
+      'UTS POWER ZONE utiliza exclusivamente cuentas institucionales de Microsoft Entra ID (@correo.uts.edu.co y @uts.edu.co). Tus datos se gestionan bajo los lineamientos de protección de datos personales de Colombia.';
+
+  @override
+  String get a02Title => 'Bienvenido a PowerZone';
+
+  @override
+  String get a02Subtitle =>
+      'Accede con tu cuenta institucional de las Unidades Tecnológicas de Santander.';
+
+  @override
+  String get a02ExclusiveNotice =>
+      'Acceso exclusivo institucional Microsoft Entra ID (@correo.uts.edu.co / @uts.edu.co).';
+
+  @override
+  String get a02PrimaryCta => 'Continuar con Microsoft';
+
+  @override
+  String get a02FirstAccessLink => '¿Primera vez en PowerZone?';
+
+  @override
+  String get a02HelpLink => '¿Necesitas ayuda para ingresar?';
+
+  @override
+  String get a03Title => 'Primer acceso institucional';
+
+  @override
+  String get a03Subtitle =>
+      'No necesitas crear una contraseña nueva. Tu ingreso se realiza con tu cuenta institucional Microsoft.';
+
+  @override
+  String get a03EligibilityTitle => '¿Quién puede ingresar?';
+
+  @override
+  String get a03EligibilityBody =>
+      'Estudiantes (@correo.uts.edu.co) y personal autorizado (@uts.edu.co) habilitados por las Unidades Tecnológicas de Santander.';
+
+  @override
+  String get a03DataUsageTitle => 'Información utilizada en el registro';
+
+  @override
+  String get a03DataUsageBody =>
+      'Utilizamos únicamente tu correo institucional, nombre completo, estado del perfil y los roles asignados en el servidor.';
+
+  @override
+  String get a03OnboardingStepsTitle => 'Qué ocurre después de iniciar sesión';
+
+  @override
+  String get a03OnboardingStepsBody =>
+      'Revisarás y aceptarás el tratamiento de datos, verificarás tu perfil inicial y completarás una encuesta breve de hasta cinco preguntas.';
+
+  @override
+  String get a04Title => 'Ayuda de acceso institucional';
+
+  @override
+  String get a04Subtitle =>
+      'La administración de contraseñas y recuperación de cuentas pertenece exclusivamente a Microsoft y Sistemas UTS.';
+
+  @override
+  String get a04PasswordNoticeTitle => 'Recuperación y cambio de contraseña';
+
+  @override
+  String get a04PasswordNoticeBody =>
+      'PowerZone nunca solicita ni almacena contraseñas institucionales. Gestiona tu contraseña desde el portal oficial de Microsoft 365 UTS.';
+
+  @override
+  String get a04InactiveTitle => 'Cuenta inactiva o sin permisos';
+
+  @override
+  String get a04InactiveBody =>
+      'Si tu correo ingresa con Microsoft pero el sistema indica acceso pendiente o perfil inactivo, solicita habilitación ante Bienestar o Sistemas UTS.';
+
+  @override
+  String get a04VerifyConnectionCta => 'Reintentar verificación';
+
+  @override
+  String get a04BackToLoginCta => 'Volver al acceso';
+
+  @override
+  String get authConfigPendingTitle => 'Integración institucional pendiente';
+
+  @override
+  String get authConfigPendingBody =>
+      'El acceso institucional con Microsoft está en proceso de habilitación. Consulta la sección de ayuda si requieres soporte.';
+
+  @override
+  String get authVerifyingTitle => 'Verificando acceso institucional';
+
+  @override
+  String get authVerifyingBody =>
+      'Comprobando sesión, perfil y roles autorizados en el servidor...';
+
+  @override
+  String get authNoRoleTitle => 'Acceso pendiente de habilitación';
+
+  @override
+  String get authNoRoleBody =>
+      'Tu cuenta Microsoft fue verificada, pero aún no tiene un rol institucional asignado en PowerZone.';
+
+  @override
+  String get authProfileInactiveTitle => 'Perfil inactivo o restringido';
+
+  @override
+  String get authProfileInactiveBody =>
+      'Tu perfil institucional se encuentra inactivo en el sistema. Comunícate con la administración del gimnasio UTS.';
+
+  @override
+  String get authSessionExpiredTitle => 'Tu sesión institucional expiró';
+
+  @override
+  String get authSessionExpiredBody =>
+      'Por tu seguridad debes volver a autenticarte con tu cuenta Microsoft para continuar.';
+
+  @override
+  String get authErrorTitle => 'No pudimos completar la verificación';
+
+  @override
+  String get authSignOutCta => 'Cerrar sesión';
+
+  @override
+  String get devSimPanelTitle => 'Simulación de escenarios · DEV';
+
+  @override
+  String get devSimPanelSubtitle =>
+      'Disponible únicamente en ambiente DEV para validar estados sin conexión institucional real.';
+
+  @override
+  String get consentScreenTitle => 'Tratamiento de datos';
+
+  @override
+  String get consentPendingBannerTitle =>
+      'Documento sujeto a aprobación institucional';
+
+  @override
+  String get consentCheckLabel =>
+      'He leído y acepto el tratamiento de mis datos personales e información física para los fines descritos.';
+
+  @override
+  String get consentContinueCta => 'Aceptar y continuar';
+
+  @override
+  String get consentRejectCta => 'Rechazar y cerrar sesión';
+
+  @override
+  String get profileScreenTitle => 'Tu perfil institucional';
+
+  @override
+  String get profileSubtitle =>
+      'Verifica tus datos sincronizados desde la institución. Por seguridad, solo tu teléfono de contacto puede actualizarse aquí.';
+
+  @override
+  String get profilePhoneLabel => 'Teléfono de contacto';
+
+  @override
+  String get profilePhoneHint => 'Ej. 3001234567';
+
+  @override
+  String get profilePhoneHelper => 'Entre 7 y 15 dígitos (ej. 3001234567).';
+
+  @override
+  String get profileReadOnlyNote =>
+      'Correo, nombre, documento, estado y roles son administrados por la institución.';
+
+  @override
+  String get profileSaveContinueCta => 'Guardar y continuar';
+
+  @override
+  String get surveyScreenTitle => 'Encuesta inicial';
+
+  @override
+  String get surveySkipUnavailableNote =>
+      'Paso requerido para habilitar tus funcionalidades de estudiante.';
+
+  @override
+  String get surveyNextCta => 'Siguiente pregunta';
+
+  @override
+  String get surveyPreviousCta => 'Pregunta anterior';
+
+  @override
+  String get surveySubmitCta => 'Finalizar encuesta';
+
+  @override
+  String get onboardingCompleteTitle => 'Onboarding completado';
+
+  @override
+  String get onboardingCompleteSubtitle =>
+      'Tu perfil institucional y preferencias iniciales quedaron listos para continuar.';
+
+  @override
+  String get onboardingContinueHomeCta => 'Ir al inicio';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navAccess => 'Acceso';
+
+  @override
+  String get navSchedules => 'Horarios';
+
+  @override
+  String get navNotices => 'Avisos';
+
+  @override
+  String get navProfile => 'Perfil';
+
+  @override
+  String get homeGreetingPrefix => 'Hola';
+
+  @override
+  String get homeSubtitleDefault => 'Tu espacio institucional de entrenamiento';
+
+  @override
+  String get homeQuickAccessTitle => 'Acceso al gimnasio';
+
+  @override
+  String get homeQuickAccessCta => 'Abrir acceso';
+
+  @override
+  String get homeNextReservationTitle => 'Próxima reserva';
+
+  @override
+  String get homeRoutinesTitle => 'Rutinas';
+
+  @override
+  String get homeProgressTitle => 'Progreso';
+
+  @override
+  String get homeNoticesSectionTitle => 'Novedades institucionales';
+
+  @override
+  String get homeNoticesViewAll => 'Ver todos';
+
+  @override
+  String get homeThemeToggleLight => 'Cambiar a modo claro';
+
+  @override
+  String get homeThemeToggleDark => 'Cambiar a modo oscuro';
+
+  @override
+  String get demoModeBanner =>
+      'Modo demostración · Sesión de estudiante ficticia';
+
+  @override
+  String get appInstitutionSubtitle => 'Unidades Tecnológicas de Santander';
 }
 
 /// The translations for Spanish Castilian, as used in Colombia (`es_CO`).
