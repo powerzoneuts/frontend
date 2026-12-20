@@ -1,6 +1,6 @@
 # Especificaciones de Pantallas (Referencia UX/UI Hatchable)
 
-> **Estado actual (Fase 03):** Conforme a la Directiva Permanente, `LoginScreen` (`/auth/login`) consolida la identidad `A01/A02` como pantalla inicial directa al no existir sesión válida. Además se implementó el **Dashboard principal `S01` (`/home`)** y la **navegación inferior permanente Liquid Glass de 5 destinos** (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`, junto a las vistas secundarias `/routines` y `/progress`), sustituyendo el destino provisional anterior. Los módulos funcionales de `S02`–`S10`, `T01`–`T03` y la integración real de Bloque 02-B pertenecen a fases posteriores/pendientes.
+> **Estado actual:** Estándar visual **Premium Fitness Liquid Glass v1.0** consolidado en [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Login (`LoginScreen` `/auth/login`) aprobado visualmente**; **Dashboard principal `S01` (`/home`) aprobado provisionalmente** como base evolutiva; **Bloque 02-A y Fase 03 implementadas**; **Bloque 02-B bloqueado**; **Fase 04 (`F04-A` frontend — Acceso QR y geolocalización) en ejecución** dentro de `/access`. Los módulos `S05`–`S10`, `T02`–`T03` y la Fase 05 permanecen pendientes.
 
 ---
 

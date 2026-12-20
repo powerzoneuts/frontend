@@ -9,7 +9,7 @@ Este archivo constituye la memoria técnica permanente y las reglas operativas o
 - **Producto:** UTS POWER ZONE — aplicación móvil y futura plataforma administrativa para modernizar la gestión del gimnasio institucional de las **Unidades Tecnológicas de Santander (UTS)**.
 - **Código de propuesta:** `65-2026-255`.
 - **Roles previstos:** Estudiante, Entrenador y Administrador.
-- **Estado actual:** **Fase 03 — Inicio y Navegación Principal (Directiva Permanente aplicada)**. Construye sobre las Fases 00, 01 (`5ce3811`) y 02 Bloque 02-A: entrada directa al Login institucional Microsoft Entra ID sin bienvenida intermedia ni cinta `DEBUG`, onboarding de 5 preguntas en primer ingreso, acceso directo al **Dashboard S01 (`/home`)** en ingresos posteriores, y navegación inferior permanente Liquid Glass con los cinco destinos oficiales (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`). El Bloque 02-B (credenciales institucionales reales y verificación de BD/RLS) sigue pendiente de provisión administrativa.
+- **Estado actual:** **Consolidación visual (`Premium Fitness Liquid Glass v1.0`) y Fase 04 (F04-A Frontend — Acceso QR y geolocalización) en ejecución.** Sobre Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03: **Login (`LoginScreen`) aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A y Fase 03 implementadas** en frontend; **Bloque 02-B bloqueado** por provisión de credenciales institucionales y verificación BD/RLS; **Fase 04 (`F04-A` frontend)** en ejecución sin adelantar Fase 05.
 
 ---
 
@@ -53,6 +53,7 @@ Este archivo constituye la memoria técnica permanente y las reglas operativas o
 
 ## 4. Identidad visual, Liquid Glass y accesibilidad
 
+- **Directiva permanente de diseño (`Premium Fitness Liquid Glass v1.0`):** Toda nueva pantalla, flujo o ajuste debe regirse por el estándar aprobado en [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) y su referencia normativa en Hatchable (`https://uts-power-zone-uxui.hatchable.site/design-v1/index.html`). El `LoginScreen` aprobado conserva su composición; el Dashboard `S01` es una base evolutiva aprobada provisionalmente.
 - **Estilo:** *Fresh Apple Liquid Glass* adaptado a Flutter Android, fiel al prototipo Hatchable (sin reproducir tecnología propietaria de Apple ni simular controles del sistema operativo iOS).
 - **Paleta oficial del prototipo (no certificada como manual institucional):**
   - `Forest` `#173F35`, `ForestSecondary` `#24584A`, `Wine` `#6B2438`, `Cream` `#F1E7D2`, `Night` `#0D2230`, `DigitalBlue` `#4EA6D8`, `SmokeWhite` `#F7F8F4`, `Success` `#23845D`, `Error` `#B54736`, `Ink` `#152720`, `Muted` `#66756E`, `Border` `#DCE4DC`.

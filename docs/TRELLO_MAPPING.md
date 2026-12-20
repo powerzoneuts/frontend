@@ -23,8 +23,9 @@
 
 ---
 
-## 3. Trazabilidad de Fase 03 (Directiva Permanente de Desarrollo Frontend)
+## 3. Trazabilidad de Fase 03 y Consolidación Visual v1.0
 
-- **Alcance implementado:** Inicio directo en login institucional (`LoginScreen` sin bienvenida intermedia ni controles técnicos), conservación del primer ingreso guiado y acceso directo a Dashboard `S01` (`/home`) para usuarios con onboarding completo, navegación inferior permanente Liquid Glass de 5 destinos (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`), controles completos de apariencia en `Perfil`, y repositorios desacoplados (`DevDemoHomeDashboardRepository` aislado a DEV Demo vs `SupabaseHomeDashboardRepository` honesto sin simulación de operaciones).
-- **Relación con tarjetas del tablero:** Continúa la evolución progresiva de UX/UI sobre `UX-05` / `RF-02` / `RF-05` y prepara la estructura modular de los destinos que albergarán las futuras fases (`04` Acceso QR, `05` Horarios y reservas, `06` Rutinas y progreso, `07` Avisos y perfil).
-- **Regla de no intervención:** No se crearon, editaron, cerraron ni movieron tarjetas en Trello durante esta fase; la actualización formal en el tablero permanece bajo responsabilidad del supervisor técnico (ChatGPT).
+- **Referencia visual vigente:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) (**Premium Fitness Liquid Glass v1.0**, aprobado el 20-12-2026).
+- **Estado consolidado:** **Login aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A y Fase 03 implementadas** en frontend; **Bloque 02-B bloqueado** (pendiente credenciales reales Supabase/Microsoft y auditoría BD/RLS); **Fase 04 (`F04-A` frontend) en ejecución**.
+- **Alcance implementado en Fase 03:** Inicio directo en login institucional (`LoginScreen`), conservación del primer ingreso guiado y acceso directo a Dashboard `S01` (`/home`) para usuarios con onboarding completo, navegación inferior permanente Liquid Glass de 5 destinos (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`), controles completos de apariencia en `Perfil`, y repositorios desacoplados (`DevDemoHomeDashboardRepository` aislado a DEV Demo vs `SupabaseHomeDashboardRepository` honesto).
+- **Regla de no intervención:** No se crearon, editaron, cerraron ni movieron tarjetas en Trello durante esta fase; la actualización formal en el tablero permanece bajo responsabilidad del supervisor técnico.

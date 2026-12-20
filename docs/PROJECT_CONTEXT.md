@@ -25,15 +25,15 @@
 - No se implementará registro independiente por contraseña, recuperación propia de contraseñas ni captura de contraseñas institucionales en Flutter.
 - Las credenciales y configuración institucional de Microsoft Entra ID están pendientes de verificación con Sistemas UTS.
 
-## 5. Estado actual (Fase 03 — Inicio y Navegación Principal)
+## 5. Estado actual (Consolidación v1.0 y Fase 04 F04-A en ejecución)
 
-Sobre las Fases 00, 01 (`5ce3811`) y 02 Bloque 02-A, la **Fase 03** aplica la **Directiva Permanente de Desarrollo Frontend**:
+Sobre las Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03, la interfaz sigue el estándar aprobado **Premium Fitness Liquid Glass v1.0** ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)):
 
-- Inicio directo en `LoginScreen` (`/auth/login`) al no existir sesión válida (sin bienvenida intermedia, sin cinta `DEBUG` y sin selectores de apariencia en autenticación).
-- Restauración de sesión / acceso posterior directo al **Dashboard `S01` (`/home`)** cuando el onboarding ya fue completado; flujo guiado de consentimiento, perfil (teléfono editable únicamente) y encuesta de 5 preguntas en primer ingreso.
-- **Dashboard `S01` definitivo** con saludo personalizado, identidad PowerZone, botón sol/luna para alternar claro/oscuro, campana de avisos, acceso principal al gimnasio, próxima reserva, accesos a rutinas/progreso y novedades institucionales.
-- **Navegación inferior permanente Liquid Glass** de 5 destinos (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`), con opciones completas de apariencia en `Perfil`.
-- El Bloque 02-B (credenciales reales Supabase/Microsoft Entra ID y verificación de BD/RLS) permanece pendiente de provisión administrativa.
+- **Login (`LoginScreen` `/auth/login`):** **aprobado visualmente**; entrada directa sin bienvenida intermedia, sin cinta `DEBUG` y sin selectores de apariencia en autenticación.
+- **Dashboard `S01` (`/home`):** **aprobado provisionalmente** como base evolutiva y de navegación.
+- **Bloque 02-A y Fase 03:** **implementadas** en frontend (onboarding de 5 preguntas en primer ingreso, acceso directo a `/home` en ingresos posteriores, shell Liquid Glass de 5 destinos: `Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`).
+- **Bloque 02-B:** **bloqueado** hasta provisión de credenciales reales Supabase/Microsoft Entra ID y verificación BD/RLS.
+- **Fase 04 (`F04-A` frontend — Acceso QR y geolocalización):** **en ejecución** (sin adelantar Fase 05 ni simular autorización real).
 
 ## 6. Stack tecnológico
 

@@ -76,7 +76,7 @@ lib/
 
 ## 3. Decisiones clave y Directiva Permanente (Fases 01–03)
 
-1. **Compatibilidad total con Fase 00/01:** todos los componentes `Pz*` y `design_system.dart` se reutilizan en login, onboarding, dashboard `S01` y los cinco destinos principales sin duplicación de estilos.
+1. **Compatibilidad total y guía oficial de diseño:** todos los componentes `Pz*` y `design_system.dart` se rigen por el estándar aprobado **Premium Fitness Liquid Glass v1.0** ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)) y se reutilizan en login, onboarding, dashboard `S01`, los cinco destinos principales y nuevos módulos sin duplicación de estilos.
 2. **Entrada directa al Login y apariencia desacoplada:** sin sesión activa la app inicia directamente en `LoginScreen` (`/auth/login`) sin bienvenida intermedia ni cinta `DEBUG`. El Dashboard `S01` ofrece un icono compacto de sol/luna y `Perfil` concentra las opciones completas de apariencia (`ThemeMode` y transparencia reducida).
 3. **Navegación inferior permanente en Shell único:** `StatefulShellRoute.indexedStack` implementa los cinco destinos oficiales (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`) compartiendo `PzFloatingBottomNav`. Las fases 04–07 evolucionan estas mismas vistas sin crear dashboards independientes.
 4. **Persistencia segregada por sensibilidad:** `SharedPreferences` persiste únicamente apariencia visual (`ThemeMode` y transparencia reducida); sesiones OAuth y verificadores PKCE utilizan exclusivamente `FlutterSecureStorage`.
