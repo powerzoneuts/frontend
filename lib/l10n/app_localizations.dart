@@ -987,6 +987,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Unidades Tecnológicas de Santander'**
   String get appInstitutionSubtitle;
+
+  /// No description provided for @loginSecondarySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Accede con tu cuenta institucional UTS.'**
+  String get loginSecondarySubtitle;
+
+  /// No description provided for @loginAccessHelpLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda para ingresar'**
+  String get loginAccessHelpLink;
+
+  /// No description provided for @loginPrivacyLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Privacidad'**
+  String get loginPrivacyLink;
+
+  /// No description provided for @loginConfigPendingCompact.
+  ///
+  /// In es, this message translates to:
+  /// **'El acceso institucional todavía no está disponible.'**
+  String get loginConfigPendingCompact;
+
+  /// No description provided for @loginHelpFirstAccessTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Primer acceso a PowerZone'**
+  String get loginHelpFirstAccessTitle;
+
+  /// No description provided for @loginHelpAccountIssuesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Problemas con la cuenta institucional'**
+  String get loginHelpAccountIssuesTitle;
+
+  /// No description provided for @loginHelpSupportTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Información de soporte'**
+  String get loginHelpSupportTitle;
 }
 
 class _AppLocalizationsDelegate

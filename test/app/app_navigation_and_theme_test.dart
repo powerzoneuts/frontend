@@ -37,13 +37,19 @@ void main() {
 
         expect(find.text('POWER ZONE'), findsOneWidget);
         expect(find.text('Tu espacio para entrenar mejor'), findsOneWidget);
+        expect(
+          find.text('Accede con tu cuenta institucional UTS.'),
+          findsOneWidget,
+        );
         expect(find.text('Continuar con Microsoft'), findsOneWidget);
-        expect(find.text('Ayuda de acceso'), findsOneWidget);
+        expect(find.text('Ayuda para ingresar'), findsOneWidget);
         expect(find.text('Privacidad'), findsOneWidget);
         expect(find.byType(Image), findsOneWidget);
         expect(find.byType(BackdropFilter), findsAtLeastNWidgets(1));
 
-        // Sin selectores de apariencia en login, sin cinta DEBUG ni textos tecnicos.
+        // Sin selectores de apariencia en login, sin cinta DEBUG ni textos redundantes/tecnicos.
+        expect(find.text('GIMNASIO INSTITUCIONAL UTS'), findsNothing);
+        expect(find.text('Acceso institucional'), findsNothing);
         expect(find.text('Sistema'), findsNothing);
         expect(find.text('Claro'), findsNothing);
         expect(find.text('Oscuro'), findsNothing);
@@ -55,16 +61,16 @@ void main() {
         );
         expect(app.debugShowCheckedModeBanner, isFalse);
 
-        // Abre hoja Liquid Glass de Ayuda de acceso y verifica sus tres opciones.
-        await tester.ensureVisible(find.text('Ayuda de acceso'));
-        await tester.tap(find.text('Ayuda de acceso'));
+        // Abre hoja Liquid Glass de Ayuda para ingresar y verifica sus tres opciones.
+        await tester.ensureVisible(find.text('Ayuda para ingresar'));
+        await tester.tap(find.text('Ayuda para ingresar'));
         await tester.pumpAndSettle();
-        expect(find.text('¿Primera vez en PowerZone?'), findsOneWidget);
+        expect(find.text('Primer acceso a PowerZone'), findsOneWidget);
         expect(
-          find.text('Problemas con mi cuenta institucional'),
+          find.text('Problemas con la cuenta institucional'),
           findsOneWidget,
         );
-        expect(find.text('Soporte institucional'), findsOneWidget);
+        expect(find.text('Información de soporte'), findsOneWidget);
         await tester.tap(find.byTooltip('Cerrar panel'));
         await tester.pumpAndSettle();
 

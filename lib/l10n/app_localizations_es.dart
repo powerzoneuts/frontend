@@ -497,6 +497,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appInstitutionSubtitle => 'Unidades Tecnológicas de Santander';
+
+  @override
+  String get loginSecondarySubtitle =>
+      'Accede con tu cuenta institucional UTS.';
+
+  @override
+  String get loginAccessHelpLink => 'Ayuda para ingresar';
+
+  @override
+  String get loginPrivacyLink => 'Privacidad';
+
+  @override
+  String get loginConfigPendingCompact =>
+      'El acceso institucional todavía no está disponible.';
+
+  @override
+  String get loginHelpFirstAccessTitle => 'Primer acceso a PowerZone';
+
+  @override
+  String get loginHelpAccountIssuesTitle =>
+      'Problemas con la cuenta institucional';
+
+  @override
+  String get loginHelpSupportTitle => 'Información de soporte';
 }
 
 /// The translations for Spanish Castilian, as used in Colombia (`es_CO`).

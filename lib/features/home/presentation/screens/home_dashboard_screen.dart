@@ -321,7 +321,6 @@ class _QuickAccessHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final PzColorTheme colors = context.pzColors;
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return ClipRRect(
@@ -360,7 +359,13 @@ class _QuickAccessHeroCard extends StatelessWidget {
                   variant: PzGlassVariant.light,
                   enableBlur: !disableAnimations && !reduceTransparency,
                   reduceTransparency: reduceTransparency,
-                  tintColor: AppPalette.forest,
+                  fillStartOverride: AppPalette.forest.withValues(alpha: 0.68),
+                  fillEndOverride: AppPalette.night.withValues(alpha: 0.54),
+                  borderColorOverride: AppPalette.cream.withValues(alpha: 0.42),
+                  specularColorOverride: AppPalette.cream.withValues(
+                    alpha: 0.65,
+                  ),
+                  solidFillColorOverride: AppPalette.forest,
                   borderRadius: AppSpacing.radiusPill,
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.s12,
@@ -436,10 +441,10 @@ class _QuickAccessHeroCard extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.s8),
-                              Icon(
+                              const Icon(
                                 Icons.arrow_forward_rounded,
                                 size: 18,
-                                color: colors.brandPrimary,
+                                color: AppPalette.forest,
                               ),
                             ],
                           ),
@@ -511,10 +516,9 @@ class _NextReservationCard extends StatelessWidget {
                             color: colors.brandHighlight,
                           ),
                           PzText(sectionTitle, variant: PzTextVariant.label),
-                          PzText(
-                            next.statusLabel,
-                            variant: PzTextVariant.metadata,
-                            color: colors.info,
+                          PzBadge(
+                            label: next.statusLabel,
+                            tone: PzBadgeTone.info,
                           ),
                         ],
                       ),

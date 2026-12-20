@@ -222,10 +222,10 @@ void main() {
         expect(find.byType(TextField), findsNothing);
         expect(find.text('SIMULACIÓN DEV'), findsNothing);
 
-        await tester.ensureVisible(find.text('Ayuda de acceso'));
-        await tester.tap(find.text('Ayuda de acceso'));
+        await tester.ensureVisible(find.text('Ayuda para ingresar'));
+        await tester.tap(find.text('Ayuda para ingresar'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('¿Primera vez en PowerZone?'));
+        await tester.tap(find.text('Primer acceso a PowerZone'));
         await tester.pumpAndSettle();
         expect(find.text('Primer acceso institucional'), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
@@ -297,10 +297,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(BackdropFilter), findsNothing);
 
-        await tester.ensureVisible(find.text('Ayuda de acceso'));
-        await tester.tap(find.text('Ayuda de acceso'));
+        await tester.ensureVisible(find.text('Ayuda para ingresar'));
+        await tester.tap(find.text('Ayuda para ingresar'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Problemas con mi cuenta institucional'));
+        await tester.tap(find.text('Problemas con la cuenta institucional'));
         await tester.pumpAndSettle();
         expect(find.text('Ayuda de acceso institucional'), findsOneWidget);
       },

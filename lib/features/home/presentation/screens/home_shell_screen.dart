@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,30 +25,43 @@ class HomeShellScreen extends ConsumerWidget {
       homeDashboardSummaryProvider,
     );
     final int noticesBadge = summaryAsync.asData?.value.unreadNoticesCount ?? 0;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
-      backgroundColor: colors.background,
-      extendBody: true,
-      bottomNavigationBar: PzFloatingBottomNav(
-        destinations: PzFloatingBottomNav.studentDestinations(
-          noticesBadge: noticesBadge,
-        ),
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (int index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
-        },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
+        systemNavigationBarContrastEnforced: false,
       ),
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: <Widget>[
-            if (config.demoMode && config.enableDevAuthSimulation)
-              _DemoIndicatorStrip(label: l10n.demoModeBanner),
-            Expanded(child: navigationShell),
-          ],
+      child: Scaffold(
+        backgroundColor: colors.background,
+        extendBody: true,
+        bottomNavigationBar: PzFloatingBottomNav(
+          destinations: PzFloatingBottomNav.studentDestinations(
+            noticesBadge: noticesBadge,
+          ),
+          selectedIndex: navigationShell.currentIndex,
+          onDestinationSelected: (int index) {
+            navigationShell.goBranch(
+              index,
+              initialLocation: index == navigationShell.currentIndex,
+            );
+          },
+        ),
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: <Widget>[
+              if (config.demoMode && config.enableDevAuthSimulation)
+                _DemoIndicatorStrip(label: l10n.demoModeBanner),
+              Expanded(child: navigationShell),
+            ],
+          ),
         ),
       ),
     );

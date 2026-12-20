@@ -37,7 +37,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final AppConfig config = ref.watch(appConfigProvider);
     final AuthState authState = ref.watch(authControllerProvider);
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     final bool configPending =
         authState.status == AuthStatus.configurationPending;
@@ -53,28 +52,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
     final bool reveal = disableAnimations || _entered;
 
-    final Color topScrim = isDark
-        ? AppPalette.night.withValues(alpha: 0.72)
-        : AppPalette.night.withValues(alpha: 0.58);
-    final Color midScrim = isDark
-        ? AppPalette.forest.withValues(alpha: 0.28)
-        : AppPalette.forest.withValues(alpha: 0.16);
-    final Color lowerScrim = isDark
-        ? AppPalette.night.withValues(alpha: 0.88)
-        : AppPalette.forest.withValues(alpha: 0.78);
-    final Color bottomEdge = isDark
-        ? AppPalette.night.withValues(alpha: 0.96)
-        : AppPalette.night.withValues(alpha: 0.88);
+    // Degradados cinematograficos verdes y oscuros consistentes en modo claro y oscuro.
+    final Color topScrim = AppPalette.night.withValues(alpha: 0.62);
+    final Color midScrim = AppPalette.forest.withValues(alpha: 0.10);
+    final Color lowerScrim = AppPalette.forest.withValues(alpha: 0.50);
+    final Color bottomEdge = AppPalette.night.withValues(alpha: 0.90);
 
-    final Color glassStart = isDark
-        ? AppPalette.night.withValues(alpha: 0.56)
-        : AppPalette.white.withValues(alpha: 0.22);
-    final Color glassEnd = isDark
-        ? AppPalette.forest.withValues(alpha: 0.42)
-        : AppPalette.forestSecondary.withValues(alpha: 0.34);
-    final Color glassBorder = isDark
-        ? AppPalette.darkInk.withValues(alpha: 0.24)
-        : AppPalette.cream.withValues(alpha: 0.36);
+    // Cristal translucido integrado sobre la fotografia (misma composicion en claro/oscuro).
+    final Color glassStart = AppPalette.white.withValues(alpha: 0.16);
+    final Color glassEnd = AppPalette.forest.withValues(alpha: 0.28);
+    final Color glassBorder = AppPalette.white.withValues(alpha: 0.34);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -83,6 +70,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         statusBarBrightness: Brightness.dark,
         systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
+        systemNavigationBarContrastEnforced: false,
       ),
       child: Scaffold(
         backgroundColor: AppPalette.night,
@@ -93,7 +81,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Image.asset(
                 AppAssets.gymLoginHero,
                 fit: BoxFit.cover,
-                alignment: const Alignment(0.32, -0.08),
+                alignment: const Alignment(0.28, -0.06),
               ),
             ),
             Positioned.fill(
@@ -103,7 +91,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      stops: const <double>[0.0, 0.34, 0.68, 1.0],
+                      stops: const <double>[0.0, 0.36, 0.68, 1.0],
                       colors: <Color>[
                         topScrim,
                         midScrim,
@@ -119,26 +107,36 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: LayoutBuilder(
                 builder: (BuildContext context, BoxConstraints constraints) {
                   final bool compact = constraints.maxHeight < 680;
+                  final double topPadding = compact
+                      ? AppSpacing.s12
+                      : AppSpacing.s20;
+                  const double bottomPadding = AppSpacing.s12;
 
                   return SingleChildScrollView(
                     padding: EdgeInsets.fromLTRB(
                       AppSpacing.screenHorizontal,
-                      compact ? AppSpacing.s12 : AppSpacing.s20,
+                      topPadding,
                       AppSpacing.screenHorizontal,
-                      AppSpacing.s16,
+                      bottomPadding,
                     ),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
-                        minHeight: (constraints.maxHeight - AppSpacing.s32)
-                            .clamp(0, double.infinity),
+                        minHeight:
+                            (constraints.maxHeight - topPadding - bottomPadding)
+                                .clamp(0, double.infinity),
                       ),
                       child: IntrinsicHeight(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            // Zona superior: demo pill opcional + identidad UTS POWER ZONE
+                            // Zona superior compacta: pill demo opcional + identidad UTS POWER ZONE.
                             if (showDemoBanner) ...<Widget>[
-                              _ImmersiveDemoPill(label: l10n.demoModeBanner),
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: _ImmersiveDemoPill(
+                                  label: l10n.demoModeBanner,
+                                ),
+                              ),
                               const SizedBox(height: AppSpacing.s12),
                             ],
                             PzBrandMark(
@@ -147,9 +145,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             const Spacer(),
                             SizedBox(
-                              height: compact ? AppSpacing.s24 : AppSpacing.s40,
+                              height: compact ? AppSpacing.s20 : AppSpacing.s32,
                             ),
-                            // Zona central: identidad deportiva y titulo de alto impacto
+                            // Tercio inferior: composicion editorial minimalista sobre la fotografia.
                             AnimatedOpacity(
                               opacity: reveal ? 1 : 0,
                               duration: motionDuration,
@@ -157,31 +155,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: AppSpacing.s12,
-                                      vertical: 5,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppPalette.cream.withValues(
-                                        alpha: 0.14,
-                                      ),
-                                      borderRadius: BorderRadius.circular(
-                                        AppSpacing.radiusPill,
-                                      ),
-                                      border: Border.all(
-                                        color: AppPalette.cream.withValues(
-                                          alpha: 0.36,
-                                        ),
-                                      ),
-                                    ),
-                                    child: const PzText(
-                                      'GIMNASIO INSTITUCIONAL UTS',
-                                      variant: PzTextVariant.eyebrow,
-                                      color: AppPalette.cream,
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.s12),
                                   PzText(
                                     l10n.welcomeHeadline,
                                     variant: PzTextVariant.display,
@@ -189,7 +162,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ),
                                   const SizedBox(height: AppSpacing.s8),
                                   PzText(
-                                    'Entrenamiento, acceso y horarios en un solo lugar.',
+                                    l10n.loginSecondarySubtitle,
                                     variant: PzTextVariant.body,
                                     color: AppPalette.smokeWhite.withValues(
                                       alpha: 0.88,
@@ -199,9 +172,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                             ),
                             SizedBox(
-                              height: compact ? AppSpacing.s16 : AppSpacing.s24,
+                              height: compact ? AppSpacing.s16 : AppSpacing.s20,
                             ),
-                            // Zona inferior: panel Liquid Glass y fila compacta de ayuda/privacidad
+                            // Panel Liquid Glass de accion principal + enlaces compactos.
                             AnimatedSlide(
                               offset: reveal
                                   ? Offset.zero
@@ -223,45 +196,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       fillStartOverride: glassStart,
                                       fillEndOverride: glassEnd,
                                       borderColorOverride: glassBorder,
-                                      specularColorOverride: AppPalette.cream
-                                          .withValues(alpha: 0.65),
-                                      solidFillColorOverride: AppPalette.night,
-                                      padding: const EdgeInsets.all(
-                                        AppSpacing.s20,
+                                      specularColorOverride: AppPalette.white
+                                          .withValues(alpha: 0.72),
+                                      solidFillColorOverride: AppPalette.night
+                                          .withValues(alpha: 0.92),
+                                      padding: EdgeInsets.all(
+                                        compact
+                                            ? AppSpacing.s16
+                                            : AppSpacing.s20,
                                       ),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.stretch,
                                         children: <Widget>[
-                                          const PzText(
-                                            'Acceso institucional',
-                                            variant: PzTextVariant.title,
-                                            color: AppPalette.smokeWhite,
-                                          ),
-                                          const SizedBox(height: 2),
-                                          PzText(
-                                            'Cuenta Microsoft UTS (@correo.uts.edu.co / @uts.edu.co)',
-                                            variant: PzTextVariant.metadata,
-                                            color: AppPalette.smokeWhite
-                                                .withValues(alpha: 0.82),
-                                          ),
                                           if (configPending) ...<Widget>[
-                                            const SizedBox(
-                                              height: AppSpacing.s12,
-                                            ),
                                             _CompactGlassStatusNote(
                                               icon: Icons.schedule_rounded,
                                               title:
                                                   l10n.authConfigPendingTitle,
-                                              message:
-                                                  l10n.authConfigPendingBody,
+                                              message: l10n
+                                                  .loginConfigPendingCompact,
                                               accentColor: AppPalette.cream,
                                             ),
-                                          ] else if (authState.failure !=
-                                              null) ...<Widget>[
                                             const SizedBox(
                                               height: AppSpacing.s12,
                                             ),
+                                          ] else if (authState.failure !=
+                                              null) ...<Widget>[
                                             _CompactGlassStatusNote(
                                               icon: Icons.error_outline_rounded,
                                               title: l10n.authErrorTitle,
@@ -269,12 +230,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                   authState.failure!.message,
                                               accentColor: AppPalette.darkError,
                                             ),
-                                          ] else if (waitingExternal) ...<
-                                            Widget
-                                          >[
                                             const SizedBox(
                                               height: AppSpacing.s12,
                                             ),
+                                          ] else if (waitingExternal) ...<
+                                            Widget
+                                          >[
                                             const _CompactGlassStatusNote(
                                               icon: Icons.open_in_new_rounded,
                                               title: 'Autenticación externa en curso',
@@ -282,10 +243,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                               accentColor:
                                                   AppPalette.digitalBlue,
                                             ),
+                                            const SizedBox(
+                                              height: AppSpacing.s12,
+                                            ),
                                           ],
-                                          const SizedBox(
-                                            height: AppSpacing.s16,
-                                          ),
                                           _MicrosoftPrimaryCta(
                                             label: l10n.a02PrimaryCta,
                                             isLoading: authState.isBusy,
@@ -301,35 +262,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(height: AppSpacing.s12),
+                                    const SizedBox(height: AppSpacing.s8),
                                     Wrap(
                                       alignment: WrapAlignment.center,
                                       crossAxisAlignment:
                                           WrapCrossAlignment.center,
-                                      spacing: AppSpacing.s4,
-                                      runSpacing: AppSpacing.s4,
                                       children: <Widget>[
                                         _CompactFooterLink(
-                                          label: 'Ayuda de acceso',
+                                          label: l10n.loginAccessHelpLink,
                                           onPressed: () =>
                                               _showAccessHelpSheet(context),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: AppSpacing.s4,
-                                          ),
-                                          child: Text(
-                                            '·',
-                                            style: TextStyle(
-                                              color: AppPalette.cream
-                                                  .withValues(alpha: 0.65),
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 16,
+                                        Text(
+                                          '·',
+                                          style: TextStyle(
+                                            color: AppPalette.cream.withValues(
+                                              alpha: 0.72,
                                             ),
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 16,
                                           ),
                                         ),
                                         _CompactFooterLink(
-                                          label: 'Privacidad',
+                                          label: l10n.loginPrivacyLink,
                                           semanticLabel: l10n.a01InfoLink,
                                           onPressed: () =>
                                               _showPrivacyDialog(context, l10n),
@@ -370,7 +325,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     showPzBottomSheet<void>(
       context: context,
-      title: 'Ayuda de acceso',
+      title: l10n.loginAccessHelpLink,
       subtitle:
           'Opciones institucionales disponibles para ingresar con Microsoft.',
       useGlass: true,
@@ -380,7 +335,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         children: <Widget>[
           _HelpSheetActionTile(
             icon: Icons.person_add_alt_1_outlined,
-            title: l10n.a02FirstAccessLink,
+            title: l10n.loginHelpFirstAccessTitle,
             subtitle: 'Conoce cómo funciona tu primer ingreso con cuenta UTS.',
             onTap: () {
               Navigator.of(sheetContext).pop();
@@ -390,7 +345,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           const SizedBox(height: AppSpacing.s12),
           _HelpSheetActionTile(
             icon: Icons.lock_person_outlined,
-            title: 'Problemas con mi cuenta institucional',
+            title: l10n.loginHelpAccountIssuesTitle,
             subtitle:
                 'Gestión de contraseña Microsoft, bloqueos o verificación.',
             onTap: () {
@@ -401,7 +356,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           const SizedBox(height: AppSpacing.s12),
           _HelpSheetActionTile(
             icon: Icons.support_agent_outlined,
-            title: 'Soporte institucional',
+            title: l10n.loginHelpSupportTitle,
             subtitle: l10n.a04InactiveBody,
             onTap: () {
               Navigator.of(sheetContext).pop();
@@ -479,9 +434,9 @@ class _CompactGlassStatusNote extends StatelessWidget {
         vertical: AppSpacing.s8 + 2,
       ),
       decoration: BoxDecoration(
-        color: AppPalette.night.withValues(alpha: 0.48),
+        color: AppPalette.night.withValues(alpha: 0.26),
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: accentColor.withValues(alpha: 0.48)),
+        border: Border.all(color: accentColor.withValues(alpha: 0.24)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -148,5 +148,12 @@
   "homeThemeToggleLight": "Cambiar a modo claro",
   "homeThemeToggleDark": "Cambiar a modo oscuro",
   "demoModeBanner": "Modo demostración · Sesión de estudiante ficticia",
-  "appInstitutionSubtitle": "Unidades Tecnológicas de Santander"
+  "appInstitutionSubtitle": "Unidades Tecnológicas de Santander",
+  "loginSecondarySubtitle": "Accede con tu cuenta institucional UTS.",
+  "loginAccessHelpLink": "Ayuda para ingresar",
+  "loginPrivacyLink": "Privacidad",
+  "loginConfigPendingCompact": "El acceso institucional todavía no está disponible.",
+  "loginHelpFirstAccessTitle": "Primer acceso a PowerZone",
+  "loginHelpAccountIssuesTitle": "Problemas con la cuenta institucional",
+  "loginHelpSupportTitle": "Información de soporte"
 }

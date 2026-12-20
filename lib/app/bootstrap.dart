@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,6 +17,7 @@ import 'package:uts_powerzone/features/auth/presentation/providers/auth_provider
 /// SharedPreferences) y carga preferencias visuales locales no sensibles.
 Future<void> bootstrap(AppConfig config) async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final AppearancePreferencesRepository appearanceRepo =
