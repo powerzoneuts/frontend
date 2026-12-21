@@ -5,6 +5,8 @@ import 'package:uts_powerzone/app/router/app_routes.dart';
 import 'package:uts_powerzone/app/router/unknown_route_screen.dart';
 import 'package:uts_powerzone/core/config/app_config.dart';
 import 'package:uts_powerzone/core/config/app_config_provider.dart';
+import 'package:uts_powerzone/features/access/presentation/screens/access_scanner_screen.dart';
+import 'package:uts_powerzone/features/access/presentation/screens/access_tab_screen.dart';
 import 'package:uts_powerzone/features/auth/domain/entities/auth_state.dart';
 import 'package:uts_powerzone/features/auth/domain/entities/user_role.dart';
 import 'package:uts_powerzone/features/auth/presentation/screens/access_help_screen.dart';
@@ -13,7 +15,6 @@ import 'package:uts_powerzone/features/auth/presentation/screens/first_access_in
 import 'package:uts_powerzone/features/auth/presentation/screens/login_screen.dart';
 import 'package:uts_powerzone/features/auth/presentation/viewmodels/auth_controller.dart';
 import 'package:uts_powerzone/features/design_preview/presentation/design_preview_screen.dart';
-import 'package:uts_powerzone/features/home/presentation/screens/access_tab_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/home_dashboard_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/home_shell_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/notices_tab_screen.dart';
@@ -40,6 +41,7 @@ const Set<String> _knownRoutes = <String>{
   AppRoutes.sessionExpired,
   AppRoutes.home,
   AppRoutes.access,
+  AppRoutes.accessScanner,
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
@@ -57,6 +59,7 @@ const Set<String> _protectedRoutes = <String>{
   AppRoutes.sessionExpired,
   AppRoutes.home,
   AppRoutes.access,
+  AppRoutes.accessScanner,
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
@@ -67,6 +70,7 @@ const Set<String> _protectedRoutes = <String>{
 const Set<String> _authenticatedShellRoutes = <String>{
   AppRoutes.home,
   AppRoutes.access,
+  AppRoutes.accessScanner,
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
@@ -166,6 +170,11 @@ String? resolveAppRedirect({
       if (!authState.hasVerifiedAccess) {
         return AppRoutes.login;
       }
+      if (path == AppRoutes.accessScanner &&
+          authState.activeRole != UserRole.trainer &&
+          authState.activeRole != UserRole.admin) {
+        return AppRoutes.access;
+      }
       if (_authenticatedShellRoutes.contains(path)) {
         return null;
       }
@@ -263,6 +272,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.onboardingComplete,
         builder: (BuildContext context, GoRouterState state) =>
             const OnboardingCompleteScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.accessScanner,
+        builder: (BuildContext context, GoRouterState state) =>
+            const AccessScannerScreen(),
       ),
       GoRoute(
         path: AppRoutes.routines,

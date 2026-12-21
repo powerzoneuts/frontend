@@ -45,6 +45,10 @@ lib/
 │       ├── app_typography.dart       # Manrope + DM Sans locales
 │       └── theme_mode_provider.dart  # ThemeModeNotifier y ReduceTransparencyNotifier
 ├── features/
+│   ├── access/
+│   │   ├── data/                     # DevDemoAccessRepository, SupabaseAccessRepository, geolocator/camera
+│   │   ├── domain/                   # Entidades Access*, AccessFailure, AccessRepository, servicios y casos de uso
+│   │   └── presentation/             # AccessController, ScannerController, AccessTabScreen, AccessScannerScreen, QrPassCard
 │   ├── auth/
 │   │   ├── data/                     # DTOs, SupabaseAuthDatasource, repositorios Supabase y DEV
 │   │   ├── domain/                   # Entidades, AuthState, AuthRepository y casos de uso

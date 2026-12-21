@@ -7,6 +7,9 @@ import 'package:uts_powerzone/core/constants/app_constants.dart';
 const bool _envDemoMode = bool.fromEnvironment('PZ_DEMO_MODE');
 const bool _envDesignCatalog = bool.fromEnvironment('PZ_DESIGN_CATALOG');
 const String _envDemoScenario = String.fromEnvironment('PZ_DEMO_SCENARIO');
+const String _envDemoAccessScenario = String.fromEnvironment(
+  'PZ_DEMO_ACCESS_SCENARIO',
+);
 
 /// Configuracion centralizada por ambiente (`dev` / `prod`).
 ///
@@ -25,6 +28,7 @@ class AppConfig {
     required this.enableDevAuthSimulation,
     required this.demoMode,
     required this.demoScenarioCode,
+    this.demoAccessScenarioCode = '',
     required this.initialRoute,
     required this.localeCode,
     required this.functionalTimeZone,
@@ -36,6 +40,7 @@ class AppConfig {
     bool? demoMode,
     bool? openDesignCatalog,
     String? demoScenarioCode,
+    String? demoAccessScenarioCode,
   }) {
     final bool resolvedDemo = demoMode ?? _envDemoMode;
     final bool resolvedCatalog = openDesignCatalog ?? _envDesignCatalog;
@@ -51,6 +56,7 @@ class AppConfig {
       enableDevAuthSimulation: true,
       demoMode: resolvedDemo,
       demoScenarioCode: demoScenarioCode ?? _envDemoScenario,
+      demoAccessScenarioCode: demoAccessScenarioCode ?? _envDemoAccessScenario,
       initialRoute: resolvedCatalog ? AppRoutes.designPreview : AppRoutes.login,
       localeCode: 'es_CO',
       functionalTimeZone: AppConstants.functionalTimeZone,
@@ -62,11 +68,13 @@ class AppConfig {
   factory AppConfig.devDemo({
     SupabaseConfig? supabase,
     String demoScenarioCode = 'new_student',
+    String demoAccessScenarioCode = 'ready',
   }) => AppConfig.dev(
     supabase: supabase,
     demoMode: true,
     openDesignCatalog: false,
     demoScenarioCode: demoScenarioCode,
+    demoAccessScenarioCode: demoAccessScenarioCode,
   );
 
   /// Punto de entrada DEV aislado para el catalogo interno del Design System.
@@ -88,6 +96,7 @@ class AppConfig {
     enableDevAuthSimulation: false,
     demoMode: false,
     demoScenarioCode: '',
+    demoAccessScenarioCode: '',
     initialRoute: AppRoutes.login,
     localeCode: 'es_CO',
     functionalTimeZone: AppConstants.functionalTimeZone,
@@ -102,6 +111,7 @@ class AppConfig {
   final bool enableDevAuthSimulation;
   final bool demoMode;
   final String demoScenarioCode;
+  final String demoAccessScenarioCode;
   final String initialRoute;
   final String localeCode;
   final String functionalTimeZone;

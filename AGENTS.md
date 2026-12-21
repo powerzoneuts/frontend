@@ -9,7 +9,7 @@ Este archivo constituye la memoria técnica permanente y las reglas operativas o
 - **Producto:** UTS POWER ZONE — aplicación móvil y futura plataforma administrativa para modernizar la gestión del gimnasio institucional de las **Unidades Tecnológicas de Santander (UTS)**.
 - **Código de propuesta:** `65-2026-255`.
 - **Roles previstos:** Estudiante, Entrenador y Administrador.
-- **Estado actual:** **Consolidación visual (`Premium Fitness Liquid Glass v1.0`) y Fase 04 (F04-A Frontend — Acceso QR y geolocalización) en ejecución.** Sobre Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03: **Login (`LoginScreen`) aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A y Fase 03 implementadas** en frontend; **Bloque 02-B bloqueado** por provisión de credenciales institucionales y verificación BD/RLS; **Fase 04 (`F04-A` frontend)** en ejecución sin adelantar Fase 05.
+- **Estado actual:** **Consolidación visual (`Premium Fitness Liquid Glass v1.0`) y Fase 04 (`F04-A` Frontend — Acceso QR y geolocalización) implementadas en frontend.** Sobre Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03: **Login (`LoginScreen`) aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03 y `F04-A` implementadas** en frontend; **Bloque 02-B y `F04-B` bloqueados** por provisión de credenciales institucionales, verificación BD/RLS y contratos de sede/reservas (ver [docs/ACCESS_CONTRACTS.md](docs/ACCESS_CONTRACTS.md)); **Fase 05 no iniciada**.
 
 ---
 

@@ -67,7 +67,8 @@ void main() {
         // Navegacion por las 5 pestanas permanentes.
         await tester.tap(find.text('Acceso'));
         await tester.pumpAndSettle();
-        expect(find.text('Control de ingreso por QR dinámico'), findsOneWidget);
+        expect(find.text('Pase personal de ingreso'), findsOneWidget);
+        expect(find.text('Generar código de ingreso'), findsOneWidget);
 
         await tester.tap(find.text('Horarios'));
         await tester.pumpAndSettle();

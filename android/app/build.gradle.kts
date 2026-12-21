@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "co.edu.uts.uts_powerzone"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

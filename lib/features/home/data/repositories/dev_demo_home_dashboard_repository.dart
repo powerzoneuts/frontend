@@ -18,7 +18,7 @@ class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
         : 'Fuerza e hipertrofia inicial';
 
     return StudentDashboardSummary(
-      accessSubtitle: 'Ingreso QR dinámico y validación de ubicación estarán activos en tu próximo módulo de acceso.',
+      accessSubtitle: 'Comprueba tu ubicación en sede y genera tu pase QR personal para ingresar.',
       gymStatusLabel: 'Gimnasio UTS · Horario habitual',
       nextReservation: const UpcomingReservationSummary(
         scheduleLabel: 'Hoy · 4:00 p. m. — 5:00 p. m.',

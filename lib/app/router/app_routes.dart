@@ -19,6 +19,7 @@ abstract final class AppRoutes {
   // Destinos permanentes de la navegacion principal (Fase 03+).
   static const String home = '/home';
   static const String access = '/access';
+  static const String accessScanner = '/access/scanner';
   static const String schedules = '/schedules';
   static const String notices = '/notices';
   static const String profile = '/profile';

@@ -54,6 +54,7 @@ void main() {
         expect(prod.enableDesignPreview, isFalse);
         expect(prod.enableDevAuthSimulation, isFalse);
         expect(prod.demoMode, isFalse);
+        expect(prod.demoAccessScenarioCode, isEmpty);
         expect(prod.initialRoute, AppRoutes.login);
         expect(prod.provisionalApplicationId, 'co.edu.uts.powerzone.app');
         expect(prod.appTitle, AppConstants.appVisibleName);

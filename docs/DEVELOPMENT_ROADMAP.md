@@ -8,7 +8,7 @@ Las fases técnicas complementan los sprints originales del tablero Trello y del
 | **01** | **Design System & Liquid Glass** | **Completada y aprobada** · Consolidada como **Premium Fitness Liquid Glass v1.0** ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)) |
 | **02** | **Autenticación y onboarding** | **Bloque 02-A implementado** (`LoginScreen` aprobado visualmente) · **Bloque 02-B bloqueado** (pendiente credenciales Supabase/Microsoft y auditoría backend) |
 | **03** | **Inicio y navegación principal** | **Implementada en frontend** · **Dashboard `S01` aprobado provisionalmente** como base evolutiva + Shell 5 destinos Liquid Glass |
-| **04** | **Acceso QR y geolocalización** | **En ejecución (`F04-A` frontend)** dentro de la pestaña `Acceso` (`F04-B` backend pendiente de `02-B` y contratos reales) |
+| **04** | **Acceso QR y geolocalización** | **F04-A implementado en frontend** dentro de `/access` y `/access/scanner` (`F04-B` backend pendiente de `02-B`, reservas y contratos reales; ver [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md)) |
 | 05 | Horarios y reservas | Pendiente (no iniciada; evolucionará dentro de la pestaña `Horarios`) |
 | 06 | Rutinas y progreso físico | Pendiente (evolucionará desde los accesos de `S01`) |
 | 07 | Notificaciones y perfil | Pendiente (evolucionará en `Avisos` y `Perfil`) |

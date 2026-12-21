@@ -4,8 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uts_powerzone/app/router/app_routes.dart';
 import 'package:uts_powerzone/core/constants/app_assets.dart';
 import 'package:uts_powerzone/core/theme/theme_mode_provider.dart';
+import 'package:uts_powerzone/features/access/domain/entities/access_models.dart';
+import 'package:uts_powerzone/features/access/presentation/viewmodels/access_controller.dart';
 import 'package:uts_powerzone/features/auth/domain/entities/auth_state.dart';
 import 'package:uts_powerzone/features/auth/domain/entities/auth_user.dart';
+import 'package:uts_powerzone/features/auth/domain/entities/user_role.dart';
 import 'package:uts_powerzone/features/auth/presentation/viewmodels/auth_controller.dart';
 import 'package:uts_powerzone/features/home/domain/entities/student_dashboard_summary.dart';
 import 'package:uts_powerzone/features/home/presentation/viewmodels/home_dashboard_controller.dart';
@@ -25,6 +28,7 @@ class HomeDashboardScreen extends ConsumerWidget {
     final AsyncValue<StudentDashboardSummary> summaryAsync = ref.watch(
       homeDashboardSummaryProvider,
     );
+    final AccessUiState accessState = ref.watch(accessControllerProvider);
     final PzColorTheme colors = context.pzColors;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool reduceTransparency = ref.watch(reduceTransparencyProvider);
@@ -124,12 +128,13 @@ class HomeDashboardScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.s16),
-              _QuickAccessHeroCard(
-                title: l10n.homeQuickAccessTitle,
-                subtitle: summary.accessSubtitle,
-                ctaLabel: l10n.homeQuickAccessCta,
+              _buildQuickAccessHero(
+                context: context,
+                l10n: l10n,
+                role: authState.activeRole,
+                accessState: accessState,
+                summary: summary,
                 reduceTransparency: reduceTransparency,
-                onTap: () => context.go(AppRoutes.access),
               ),
               const SizedBox(height: AppSpacing.s20),
               _NextReservationCard(
@@ -270,6 +275,59 @@ class HomeDashboardScreen extends ConsumerWidget {
       },
     );
   }
+
+  Widget _buildQuickAccessHero({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required UserRole? role,
+    required AccessUiState accessState,
+    required StudentDashboardSummary summary,
+    required bool reduceTransparency,
+  }) {
+    if (role == UserRole.trainer || role == UserRole.admin) {
+      return _QuickAccessHeroCard(
+        eyebrow: 'CONTROL DE PORTERÍA',
+        title: 'Escáner de acceso',
+        subtitle:
+            'Valida los pases QR de ingreso y salida directamente en portería.',
+        ctaLabel: 'Abrir escáner',
+        reduceTransparency: reduceTransparency,
+        onTap: () => context.push(AppRoutes.accessScanner),
+      );
+    }
+
+    final AccessOverviewSnapshot? overview = accessState.overview;
+    String resolvedSubtitle = summary.accessSubtitle;
+    String resolvedCta = l10n.homeQuickAccessCta;
+
+    if (overview != null) {
+      if (overview.isBackendPending) {
+        resolvedSubtitle = overview.statusMessage;
+        resolvedCta = 'Ver estado de acceso';
+      } else if (overview.activeSession != null) {
+        final int mins = accessState.sessionElapsed.inMinutes;
+        resolvedSubtitle = mins > 0
+            ? 'Asistencia activa en sala · $mins min transcurridos.'
+            : 'Asistencia activa confirmada en el gimnasio.';
+        resolvedCta = 'Ver asistencia';
+      } else if (accessState.hasValidVisiblePass) {
+        resolvedSubtitle =
+            'Tu código QR personal está listo para presentar en portería.';
+        resolvedCta = 'Ver mi código QR';
+      } else {
+        resolvedSubtitle = overview.statusMessage;
+      }
+    }
+
+    return _QuickAccessHeroCard(
+      eyebrow: 'INGRESO AL GIMNASIO',
+      title: l10n.homeQuickAccessTitle,
+      subtitle: resolvedSubtitle,
+      ctaLabel: resolvedCta,
+      reduceTransparency: reduceTransparency,
+      onTap: () => context.go(AppRoutes.access),
+    );
+  }
 }
 
 class _NotificationBellButton extends StatelessWidget {
@@ -306,6 +364,7 @@ class _NotificationBellButton extends StatelessWidget {
 
 class _QuickAccessHeroCard extends StatelessWidget {
   const _QuickAccessHeroCard({
+    required this.eyebrow,
     required this.title,
     required this.subtitle,
     required this.ctaLabel,
@@ -313,6 +372,7 @@ class _QuickAccessHeroCard extends StatelessWidget {
     required this.onTap,
   });
 
+  final String eyebrow;
   final String title;
   final String subtitle;
   final String ctaLabel;
@@ -371,18 +431,18 @@ class _QuickAccessHeroCard extends StatelessWidget {
                     horizontal: AppSpacing.s12,
                     vertical: 6,
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      Icon(
+                      const Icon(
                         Icons.qr_code_2_rounded,
                         size: 16,
                         color: AppPalette.cream,
                       ),
-                      SizedBox(width: AppSpacing.s8),
+                      const SizedBox(width: AppSpacing.s8),
                       Flexible(
                         child: PzText(
-                          'INGRESO AL GIMNASIO',
+                          eyebrow,
                           variant: PzTextVariant.eyebrow,
                           color: AppPalette.cream,
                         ),
@@ -480,7 +540,7 @@ class _NextReservationCard extends StatelessWidget {
     if (next == null) {
       return PzActionCard(
         title: sectionTitle,
-        subtitle: 'No tienes reservas activas. Consulta las franjas disponibles cuando el módulo se conecte.',
+        subtitle: 'No tienes reservas activas por ahora. Explora las franjas disponibles en Horarios.',
         icon: Icons.event_available_outlined,
         onTap: onExploreSchedules,
       );

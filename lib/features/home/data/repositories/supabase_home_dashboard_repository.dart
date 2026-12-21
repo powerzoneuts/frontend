@@ -20,8 +20,8 @@ class SupabaseHomeDashboardRepository implements HomeDashboardRepository {
     final bool hasClient = client != null;
     return StudentDashboardSummary(
       accessSubtitle: hasClient
-          ? 'El acceso QR dinámico y la validación en sede se habilitarán próximamente.'
-          : 'El acceso QR dinámico estará disponible una vez se habilite la conexión institucional.',
+          ? 'El acceso QR institucional aún no está habilitado en este servidor.'
+          : 'El control de ingreso institucional todavía no está disponible en esta versión.',
       gymStatusLabel: 'Gimnasio Institucional UTS',
       nextReservation: null,
       routineOverview: const RoutineOverviewSummary(
