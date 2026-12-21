@@ -26,7 +26,7 @@
 ## 3. Trazabilidad de Fase 03 y Consolidación Visual v1.0
 
 - **Referencia visual vigente:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) (**Premium Fitness Liquid Glass v1.0**, aprobado el 20-12-2026).
-- **Estado consolidado:** **Login aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A y Fase 03 implementadas** en frontend; **Bloque 02-B bloqueado** (pendiente credenciales reales Supabase/Microsoft y auditoría BD/RLS); **Fase 04 (`F04-A` frontend) en ejecución**.
+- **Estado consolidado:** **Login aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03, `F04-A` y `F05-A` implementadas** en frontend; **Bloque 02-B, `F04-B` y `F05-B` bloqueados** (pendiente credenciales reales Supabase/Microsoft, auditoría BD/RLS y contratos/RPCs reales).
 - **Alcance implementado en Fase 03:** Inicio directo en login institucional (`LoginScreen`), conservación del primer ingreso guiado y acceso directo a Dashboard `S01` (`/home`) para usuarios con onboarding completo, navegación inferior permanente Liquid Glass de 5 destinos (`Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`), controles completos de apariencia en `Perfil`, y repositorios desacoplados (`DevDemoHomeDashboardRepository` aislado a DEV Demo vs `SupabaseHomeDashboardRepository` honesto).
 ## 4. Trazabilidad de Fase 04 (`F04-A` Frontend — Acceso QR y Geolocalización)
 
@@ -36,3 +36,11 @@
   - **RF-17 / QR-01 (dependientes de backend):** Representación de estados de aforo completo, expiración, rechazo de geocerca, rechazo de reserva e indisponibilidad honesta en `SupabaseAccessRepository`; no se fabrican tokens reales ni se autoriza localmente en cliente.
 - **Contratos provisionales y bloqueos:** Documentados en [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md). La integración real (`F04-B`) depende del **Bloque 02-B**, configuración oficial de sede, RPC/Edge Functions y reservas reales (Fase 05).
 - **Regla de no intervención:** No se crearon, editaron, cerraron ni movieron tarjetas en Trello; la revisión de tarjetas corresponde exclusivamente al supervisor técnico.
+
+## 5. Trazabilidad de Fase 05 (`F05-A` Frontend — Horarios y Reservas)
+
+- **Alcance implementado en `F05-A`:**
+  - **RF-08 / RF-09 / RF-10 / RF-12 (alcance UI y lógica cliente):** Pestaña permanente `/schedules` (`SchedulesTabScreen`) con segmentos `Disponibilidad` y `Mis reservas`, selector horizontal de fechas (`SpanishDateFormatter`), estados diferenciados (carga, vacío, sede cerrada, fuera de ventana, cupo lleno, error, pendiente backend), confirmación de reserva con prevención de doble envío, cancelación confirmada, modificación atómica segura solo bajo contrato/fixture y paginación de anteriores.
+  - **RF-07 / RF-11 (dependientes de backend):** Consumo de reglas (`bookingHorizonDays`, `maxWeeklyBookings`, `supportsAtomicModification`, `cancellationCutoffMinutes`) y estado de indisponibilidad honesta en `SupabaseSchedulesRepository` sin inventar reglas institucionales.
+  - **Coordinación `Inicio` / `Horarios` / `Acceso` (`RF-13`–`RF-19`):** Almacén compartido en `DEV Demo` (`DevDemoSchedulesRepository` + `demoSchedulesRevisionProvider`) y coherencia de fechas relativas; cancelar la reserva de hoy limpia `Próxima reserva` e impide generar QR vigente; una reserva futura no habilita QR para hoy.
+- **Contratos provisionales y bloqueos:** Documentados en [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md). La integración real (`F05-B`) depende del **Bloque 02-B**, tablas/políticas RLS y RPCs transaccionales en Supabase.

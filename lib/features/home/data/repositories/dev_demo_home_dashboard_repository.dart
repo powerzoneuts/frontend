@@ -1,30 +1,54 @@
+import 'package:uts_powerzone/core/utils/spanish_date_formatter.dart';
 import 'package:uts_powerzone/features/home/domain/entities/student_dashboard_summary.dart';
 import 'package:uts_powerzone/features/home/domain/repositories/home_dashboard_repository.dart';
+import 'package:uts_powerzone/features/schedules/domain/entities/schedule_models.dart';
 
 /// Repositorio de demostracion exclusivo del ambiente DEV (`main_demo.dart`).
 ///
 /// Entrega datos coherentes de una estudiante ficticia para recorrer la UI
 /// completa sin simular operaciones de servidor ni mezclar con PROD.
 class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
-  const DevDemoHomeDashboardRepository();
+  const DevDemoHomeDashboardRepository({
+    this.nextReservationResolver,
+    this.nowProvider,
+  });
+
+  final ReservationRecord? Function()? nextReservationResolver;
+  final DateTime Function()? nowProvider;
 
   @override
   Future<StudentDashboardSummary> fetchDashboardSummary({
     required String userId,
     String? goalLabel,
   }) async {
+    final DateTime now = (nowProvider ?? DateTime.now)();
     final String routineFocus = (goalLabel != null && goalLabel.isNotEmpty)
         ? 'Plan base: $goalLabel'
         : 'Fuerza e hipertrofia inicial';
 
+    final UpcomingReservationSummary? nextReservation;
+    if (nextReservationResolver != null) {
+      final ReservationRecord? resolved = nextReservationResolver!();
+      nextReservation = resolved == null
+          ? null
+          : UpcomingReservationSummary(
+              scheduleLabel: resolved.scheduleLabel(now),
+              locationLabel: resolved.locationLabel,
+              statusLabel: resolved.statusLabel,
+            );
+    } else {
+      nextReservation = UpcomingReservationSummary(
+        scheduleLabel:
+            '${SpanishDateFormatter.relativeDayLabel(now, now)} · 4:00 p. m. — 5:00 p. m.',
+        locationLabel: 'Sede principal Bucaramanga · Bloque deportivo',
+        statusLabel: 'Franja de referencia (demo)',
+      );
+    }
+
     return StudentDashboardSummary(
       accessSubtitle: 'Comprueba tu ubicación en sede y genera tu pase QR personal para ingresar.',
       gymStatusLabel: 'Gimnasio UTS · Horario habitual',
-      nextReservation: const UpcomingReservationSummary(
-        scheduleLabel: 'Hoy · 4:00 p. m. — 5:00 p. m.',
-        locationLabel: 'Sede principal Bucaramanga · Bloque deportivo',
-        statusLabel: 'Franja de referencia (demo)',
-      ),
+      nextReservation: nextReservation,
       routineOverview: RoutineOverviewSummary(
         title: routineFocus,
         subtitle: '3 días semanales · Orientación general',

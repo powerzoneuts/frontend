@@ -25,7 +25,7 @@
 - No se implementará registro independiente por contraseña, recuperación propia de contraseñas ni captura de contraseñas institucionales en Flutter.
 - Las credenciales y configuración institucional de Microsoft Entra ID están pendientes de verificación con Sistemas UTS.
 
-## 5. Estado actual (Consolidación v1.0 y Fase 04 F04-A en ejecución)
+## 5. Estado actual (Consolidación v1.0, F04-A y F05-A en frontend)
 
 Sobre las Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03, la interfaz sigue el estándar aprobado **Premium Fitness Liquid Glass v1.0** ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)):
 
@@ -33,7 +33,8 @@ Sobre las Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03, la interfaz sigue el es
 - **Dashboard `S01` (`/home`):** **aprobado provisionalmente** como base evolutiva y de navegación.
 - **Bloque 02-A y Fase 03:** **implementadas** en frontend (onboarding de 5 preguntas en primer ingreso, acceso directo a `/home` en ingresos posteriores, shell Liquid Glass de 5 destinos: `Inicio`, `Acceso`, `Horarios`, `Avisos`, `Perfil`).
 - **Bloque 02-B:** **bloqueado** hasta provisión de credenciales reales Supabase/Microsoft Entra ID y verificación BD/RLS.
-- **Fase 04 (`F04-A` frontend — Acceso QR y geolocalización):** **implementada en frontend** dentro de `/access` y `/access/scanner` (ver [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md)); **`F04-B` bloqueado** hasta completar Bloque 02-B, RPC/Edge Functions, configuración de geocerca/aforo y reservas reales (Fase 05 no iniciada).
+- **Fase 04 (`F04-A` frontend — Acceso QR y geolocalización):** **implementada en frontend** dentro de `/access` y `/access/scanner` (ver [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md)); **`F04-B` bloqueado** hasta completar Bloque 02-B, RPC/Edge Functions, configuración de geocerca/aforo y reservas reales.
+- **Fase 05 (`F05-A` frontend — Horarios y reservas):** **implementada en frontend** dentro de `/schedules` con segmentos `Disponibilidad` y `Mis reservas`, sincronización compartida con `Inicio` y `Acceso`, y reloj/formato `es_CO` unificado (`SpanishDateFormatter`) (ver [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md)); **`F05-B` bloqueado** hasta completar Bloque 02-B, tablas/políticas RLS y RPCs transaccionales. **Fase 06 no iniciada.**
 
 ## 6. Stack tecnológico
 

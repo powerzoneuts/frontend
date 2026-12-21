@@ -1,6 +1,6 @@
 # Especificaciones de Pantallas (Referencia UX/UI Hatchable)
 
-> **Estado actual:** Estándar visual **Premium Fitness Liquid Glass v1.0** consolidado en [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Login (`LoginScreen` `/auth/login`) aprobado visualmente**; **Dashboard principal `S01` (`/home`) aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03 y Fase 04 (`F04-A` frontend — `S02`–`S04` en `/access` y escáner autorizado `/access/scanner`) implementadas en frontend**; **Bloque 02-B y `F04-B` bloqueados** por integración backend real. Los módulos `S05`–`S10`, `T02`–`T03` y la Fase 05 permanecen pendientes.
+> **Estado actual:** Estándar visual **Premium Fitness Liquid Glass v1.0** consolidado en [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Login (`LoginScreen` `/auth/login`) aprobado visualmente**; **Dashboard principal `S01` (`/home`) aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03, Fase 04 (`F04-A` frontend — `S02`–`S04` en `/access` y escáner autorizado `/access/scanner`) y Fase 05 (`F05-A` frontend — `S05`–`S07` en `/schedules`) implementadas en frontend**; **Bloque 02-B, `F04-B` y `F05-B` bloqueados** por integración backend real. Los módulos `S08`–`S10`, `T02`–`T03` y la Fase 06 permanecen pendientes.
 
 ---
 
@@ -37,7 +37,7 @@ Integrada funcionalmente en **Fase 03** mediante `StatefulShellRoute.indexedStac
 
 1. **Inicio** (`/home` — Dashboard `S01` definitivo con saludo, acceso al gimnasio, próxima reserva, rutinas/progreso, novedades, campana de avisos e icono compacto sol/luna)
 2. **Acceso** (`/access` — implementado en `F04-A`: estado de disponibilidad, reserva vigente si existe, ubicación bajo demanda, pase QR de alto contraste sobre blanco sólido, vigencia/expiración/renovación, asistencia activa e historial paginado para estudiante; entrada al escáner `/access/scanner` para entrenador/administrador)
-3. **Horarios** (`/schedules` — preparado para `S05`–`S07` en Fase 05)
+3. **Horarios** (`/schedules` — implementado en `F05-A`: segmentos `Disponibilidad` y `Mis reservas`, selector de fecha, estados completo/cerrado/vacío/fuera de plazo/error, confirmación de reserva, cancelación confirmada, modificación atómica segura y paginación; ver [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md))
 4. **Avisos** (`/notices` — filtro `Todos` / `No leídos`, preparado para `S11` completo en Fase 07)
 5. **Perfil** (`/profile` — datos institucionales verificados, configuración completa de apariencia + transparencia reducida y cierre de sesión, preparado para `S12` completo en Fase 07)
 

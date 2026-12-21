@@ -130,8 +130,10 @@ class AccessQrPassCard extends StatelessWidget {
               trailingText: _formatCountdown(remaining),
             ),
             const SizedBox(height: AppSpacing.s12),
-            const PzText(
-              'Presenta este código en portería al ingresar. Nunca lo compartas ni uses capturas antiguas.',
+            PzText(
+              pass.isDemoPass
+                  ? 'Código de prueba para demostración visual. No es válido ni debe presentarse en portería real.'
+                  : 'Presenta este código en portería al ingresar. Nunca lo compartas ni uses capturas antiguas.',
               variant: PzTextVariant.bodySecondary,
               textAlign: TextAlign.center,
             ),

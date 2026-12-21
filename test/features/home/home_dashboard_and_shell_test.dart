@@ -72,7 +72,7 @@ void main() {
 
         await tester.tap(find.text('Horarios'));
         await tester.pumpAndSettle();
-        expect(find.text('Horarios y reservas en integración'), findsOneWidget);
+        expect(find.text('Disponibilidad'), findsOneWidget);
 
         await tester.tap(find.text('Avisos'));
         await tester.pumpAndSettle();

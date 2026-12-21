@@ -9,7 +9,7 @@ Este archivo constituye la memoria técnica permanente y las reglas operativas o
 - **Producto:** UTS POWER ZONE — aplicación móvil y futura plataforma administrativa para modernizar la gestión del gimnasio institucional de las **Unidades Tecnológicas de Santander (UTS)**.
 - **Código de propuesta:** `65-2026-255`.
 - **Roles previstos:** Estudiante, Entrenador y Administrador.
-- **Estado actual:** **Consolidación visual (`Premium Fitness Liquid Glass v1.0`) y Fase 04 (`F04-A` Frontend — Acceso QR y geolocalización) implementadas en frontend.** Sobre Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03: **Login (`LoginScreen`) aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03 y `F04-A` implementadas** en frontend; **Bloque 02-B y `F04-B` bloqueados** por provisión de credenciales institucionales, verificación BD/RLS y contratos de sede/reservas (ver [docs/ACCESS_CONTRACTS.md](docs/ACCESS_CONTRACTS.md)); **Fase 05 no iniciada**.
+- **Estado actual:** **Consolidación visual (`Premium Fitness Liquid Glass v1.0`), Fase 04 (`F04-A` Frontend — Acceso QR y geolocalización) y Fase 05 (`F05-A` Frontend — Horarios y reservas) implementadas en frontend.** Sobre Fases 00, 01 (`5ce3811`), 02 Bloque 02-A y 03: **Login (`LoginScreen`) aprobado visualmente**; **Dashboard `S01` aprobado provisionalmente** como base evolutiva; **Bloque 02-A, Fase 03, `F04-A` y `F05-A` implementadas** en frontend; **Bloque 02-B, `F04-B` y `F05-B` bloqueados** por provisión de credenciales institucionales, verificación BD/RLS y contratos/RPCs reales de sede y reservas (ver [docs/ACCESS_CONTRACTS.md](docs/ACCESS_CONTRACTS.md) y [docs/RESERVATION_CONTRACTS.md](docs/RESERVATION_CONTRACTS.md)); **Fase 06 no iniciada**.
 
 ---
 

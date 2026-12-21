@@ -1,6 +1,8 @@
+import 'package:uts_powerzone/core/utils/spanish_date_formatter.dart';
 import 'package:uts_powerzone/features/access/domain/entities/access_failure.dart';
 import 'package:uts_powerzone/features/access/domain/entities/access_models.dart';
 import 'package:uts_powerzone/features/access/domain/repositories/access_repository.dart';
+import 'package:uts_powerzone/features/schedules/domain/entities/schedule_models.dart';
 
 /// Escenarios ficticios de Acceso QR disponibles solo en DEV Demo y pruebas.
 enum DevAccessScenario {
@@ -34,6 +36,7 @@ class DevDemoAccessRepository implements AccessRepository {
     DevAccessScenario initialScenario = DevAccessScenario.ready,
     this.passTtl = const Duration(seconds: 30),
     DateTime Function()? nowProvider,
+    this.accessEligibleReservationResolver,
   }) : _scenario = initialScenario,
        _now = nowProvider ?? DateTime.now {
     _seedScenarioState();
@@ -45,6 +48,7 @@ class DevDemoAccessRepository implements AccessRepository {
 
   final Duration passTtl;
   final DateTime Function() _now;
+  final ReservationRecord? Function()? accessEligibleReservationResolver;
 
   DevAccessScenario _scenario;
   int _passCounter = 0;
@@ -72,52 +76,71 @@ class DevDemoAccessRepository implements AccessRepository {
           )
         : null;
 
+    final DateTime today = SpanishDateFormatter.dateOnly(now);
     _historyRecords = _scenario == DevAccessScenario.historyEmpty
         ? <AttendanceHistoryRecord>[]
         : <AttendanceHistoryRecord>[
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-1',
-              dateLabel: 'Ayer · 19 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 1)),
+                now,
+              ),
               slotLabel: '4:00 p. m. — 5:00 p. m.',
               durationLabel: '52 min',
               statusLabel: 'Finalizada (demo)',
               isDemoData: true,
             ),
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-2',
-              dateLabel: 'Mié · 17 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 3)),
+                now,
+              ),
               slotLabel: '10:00 a. m. — 11:00 a. m.',
               durationLabel: '48 min',
               statusLabel: 'Finalizada (demo)',
               isDemoData: true,
             ),
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-3',
-              dateLabel: 'Lun · 15 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 5)),
+                now,
+              ),
               slotLabel: '2:00 p. m. — 3:00 p. m.',
               durationLabel: '55 min',
               statusLabel: 'Finalizada (demo)',
               isDemoData: true,
             ),
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-4',
-              dateLabel: 'Vie · 12 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 8)),
+                now,
+              ),
               slotLabel: '8:00 a. m. — 9:00 a. m.',
               durationLabel: '44 min',
               statusLabel: 'Finalizada (demo)',
               isDemoData: true,
             ),
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-5',
-              dateLabel: 'Mié · 10 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 10)),
+                now,
+              ),
               slotLabel: '4:00 p. m. — 5:00 p. m.',
               durationLabel: '50 min',
               statusLabel: 'Finalizada (demo)',
               isDemoData: true,
             ),
-            const AttendanceHistoryRecord(
+            AttendanceHistoryRecord(
               recordId: 'demo-att-6',
-              dateLabel: 'Lun · 8 dic',
+              dateLabel: SpanishDateFormatter.relativeDayLabel(
+                today.subtract(const Duration(days: 12)),
+                now,
+              ),
               slotLabel: '9:00 a. m. — 10:00 a. m.',
               durationLabel: '46 min',
               statusLabel: 'Finalizada (demo)',
@@ -169,6 +192,47 @@ class DevDemoAccessRepository implements AccessRepository {
       );
     }
 
+    final bool useResolvedReservation =
+        accessEligibleReservationResolver != null &&
+        _scenario == DevAccessScenario.ready;
+    final ReservationRecord? resolvedBooking = useResolvedReservation
+        ? accessEligibleReservationResolver!()
+        : null;
+
+    if (useResolvedReservation &&
+        resolvedBooking == null &&
+        _activeSession == null) {
+      return const AccessOverviewSnapshot(
+        availabilityStatus: GymAvailabilityStatus.open,
+        availabilityLabel: 'Disponible · 18/45 cupos',
+        statusMessage: 'Necesitas una reserva vigente para hoy antes de solicitar tu pase QR de ingreso.',
+        currentOccupancy: 18,
+        maxCapacity: 45,
+        activeReservation: null,
+        isDemoData: true,
+      );
+    }
+
+    final AccessReservationSnapshot effectiveReservation =
+        resolvedBooking != null
+        ? AccessReservationSnapshot(
+            reservationId: resolvedBooking.bookingId,
+            scheduleLabel: resolvedBooking.scheduleLabel(now),
+            locationLabel: resolvedBooking.locationLabel,
+            statusLabel: resolvedBooking.statusLabel,
+            startsAt: resolvedBooking.startsAt,
+            endsAt: resolvedBooking.endsAt,
+          )
+        : AccessReservationSnapshot(
+            reservationId: 'demo-res-01',
+            scheduleLabel:
+                '${SpanishDateFormatter.relativeDayLabel(now, now)} · 4:00 p. m. — 5:00 p. m.',
+            locationLabel: 'Sede principal Bucaramanga · Bloque deportivo',
+            statusLabel: 'Franja de referencia (demo)',
+            startsAt: now,
+            endsAt: now.add(const Duration(hours: 1)),
+          );
+
     return AccessOverviewSnapshot(
       availabilityStatus: GymAvailabilityStatus.open,
       availabilityLabel: _activeSession != null
@@ -179,14 +243,7 @@ class DevDemoAccessRepository implements AccessRepository {
           : 'Reserva de referencia lista para demostrar la verificación de ubicación y QR.',
       currentOccupancy: 18,
       maxCapacity: 45,
-      activeReservation: AccessReservationSnapshot(
-        reservationId: 'demo-res-01',
-        scheduleLabel: 'Hoy · 4:00 p. m. — 5:00 p. m.',
-        locationLabel: 'Sede principal Bucaramanga · Bloque deportivo',
-        statusLabel: 'Franja de referencia (demo)',
-        startsAt: now,
-        endsAt: now.add(const Duration(hours: 1)),
-      ),
+      activeReservation: effectiveReservation,
       activeSession: _activeSession,
       isDemoData: true,
     );
@@ -219,6 +276,15 @@ class DevDemoAccessRepository implements AccessRepository {
       case DevAccessScenario.activeSession:
       case DevAccessScenario.historyEmpty:
       case DevAccessScenario.historyError:
+        if (_scenario == DevAccessScenario.ready &&
+            accessEligibleReservationResolver != null &&
+            accessEligibleReservationResolver!() == null &&
+            _activeSession == null) {
+          throw const AccessRejectedFailure(
+            reason: AccessRejectionReason.noActiveReservation,
+            message: 'No encontramos una reserva vigente para hoy. Reserva una franja en Horarios antes de generar tu código.',
+          );
+        }
         _passCounter += 1;
         final DateTime now = _now();
         final Duration ttl = _scenario == DevAccessScenario.expiredQr

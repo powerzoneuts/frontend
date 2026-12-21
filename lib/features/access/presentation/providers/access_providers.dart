@@ -9,6 +9,7 @@ import 'package:uts_powerzone/features/access/data/services/permission_handler_c
 import 'package:uts_powerzone/features/access/domain/repositories/access_repository.dart';
 import 'package:uts_powerzone/features/access/domain/services/device_access_services.dart';
 import 'package:uts_powerzone/features/auth/presentation/providers/auth_providers.dart';
+import 'package:uts_powerzone/features/schedules/presentation/providers/schedules_providers.dart';
 
 /// Reloj inyectable para calcular vigencias y duraciones en acceso QR.
 final Provider<DateTime Function()> accessClockProvider =
@@ -49,9 +50,12 @@ final Provider<DevDemoAccessRepository?> devDemoAccessRepositoryProvider =
 
       final DevAccessScenario scenario = ref.watch(devAccessScenarioProvider);
       final DateTime Function() clock = ref.watch(accessClockProvider);
+      final demoSchedules = ref.watch(devDemoSchedulesRepositoryProvider);
       return DevDemoAccessRepository(
         initialScenario: scenario,
         nowProvider: clock,
+        accessEligibleReservationResolver:
+            demoSchedules?.currentAccessEligibleReservation,
       );
     });
 

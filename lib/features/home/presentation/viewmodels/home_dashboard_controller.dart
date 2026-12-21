@@ -10,6 +10,7 @@ import 'package:uts_powerzone/features/home/data/repositories/supabase_home_dash
 import 'package:uts_powerzone/features/home/domain/entities/student_dashboard_summary.dart';
 import 'package:uts_powerzone/features/home/domain/repositories/home_dashboard_repository.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/viewmodels/onboarding_controller.dart';
+import 'package:uts_powerzone/features/schedules/presentation/providers/schedules_providers.dart';
 
 final Provider<HomeDashboardRepository> homeDashboardRepositoryProvider =
     Provider<HomeDashboardRepository>((Ref ref) {
@@ -19,7 +20,12 @@ final Provider<HomeDashboardRepository> homeDashboardRepositoryProvider =
           ref.watch(devSimulationActiveProvider);
 
       if (simActive) {
-        return const DevDemoHomeDashboardRepository();
+        final demoSchedules = ref.watch(devDemoSchedulesRepositoryProvider);
+        final clock = ref.watch(schedulesClockProvider);
+        return DevDemoHomeDashboardRepository(
+          nextReservationResolver: demoSchedules?.currentNextReservation,
+          nowProvider: clock,
+        );
       }
 
       final sb.SupabaseClient? client = ref.watch(supabaseClientProvider);
@@ -29,6 +35,7 @@ final Provider<HomeDashboardRepository> homeDashboardRepositoryProvider =
 /// Provee el resumen reactivo del dashboard S01 para el usuario autenticado.
 final FutureProvider<StudentDashboardSummary> homeDashboardSummaryProvider =
     FutureProvider<StudentDashboardSummary>((Ref ref) async {
+      ref.watch(demoSchedulesRevisionProvider);
       final HomeDashboardRepository repository = ref.watch(
         homeDashboardRepositoryProvider,
       );

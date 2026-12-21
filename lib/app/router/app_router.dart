@@ -19,7 +19,7 @@ import 'package:uts_powerzone/features/home/presentation/screens/home_dashboard_
 import 'package:uts_powerzone/features/home/presentation/screens/home_shell_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/notices_tab_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/profile_tab_screen.dart';
-import 'package:uts_powerzone/features/home/presentation/screens/schedules_tab_screen.dart';
+import 'package:uts_powerzone/features/schedules/presentation/screens/schedules_tab_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/training_module_preview_screen.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/screens/consent_screen.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/screens/initial_profile_screen.dart';

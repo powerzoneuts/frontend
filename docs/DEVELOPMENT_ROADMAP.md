@@ -9,13 +9,13 @@ Las fases técnicas complementan los sprints originales del tablero Trello y del
 | **02** | **Autenticación y onboarding** | **Bloque 02-A implementado** (`LoginScreen` aprobado visualmente) · **Bloque 02-B bloqueado** (pendiente credenciales Supabase/Microsoft y auditoría backend) |
 | **03** | **Inicio y navegación principal** | **Implementada en frontend** · **Dashboard `S01` aprobado provisionalmente** como base evolutiva + Shell 5 destinos Liquid Glass |
 | **04** | **Acceso QR y geolocalización** | **F04-A implementado en frontend** dentro de `/access` y `/access/scanner` (`F04-B` backend pendiente de `02-B`, reservas y contratos reales; ver [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md)) |
-| 05 | Horarios y reservas | Pendiente (no iniciada; evolucionará dentro de la pestaña `Horarios`) |
+| **05** | **Horarios y reservas** | **F05-A implementado en frontend** dentro de `/schedules` (Disponibilidad, confirmación, Mis reservas, cancelación/modificación segura y sincronización con Inicio/Acceso; `F05-B` backend pendiente de `02-B` y RPCs reales; ver [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md)) |
 | 06 | Rutinas y progreso físico | Pendiente (evolucionará desde los accesos de `S01`) |
 | 07 | Notificaciones y perfil | Pendiente (evolucionará en `Avisos` y `Perfil`) |
 | 08 | Dashboard web | Pendiente |
 | 09 | QA y optimización final | Pendiente |
 
-> **Regla de control:** No está permitido iniciar la Fase 05 ni implementar funcionalidades de fases posteriores sin aprobación explícita.
+> **Regla de control:** No está permitido iniciar la Fase 06 ni implementar funcionalidades de fases posteriores sin aprobación explícita.
 
 ## Directiva Permanente de Desarrollo Incremental
 

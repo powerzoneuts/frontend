@@ -36,6 +36,8 @@ lib/
 │   │   └── supabase_secure_storage.dart
 │   ├── storage/
 │   │   └── appearance_preferences_repository.dart # Solo preferencia visual local
+│   ├── utils/
+│   │   └── spanish_date_formatter.dart # Formato es_CO unificado (Inicio, Horarios, Acceso)
 │   └── theme/
 │       ├── app_colors.dart           # AppPalette + PzColorTheme (incluye warning/disabled)
 │       ├── app_glass_tokens.dart     # PzGlassTheme + PzGlassVariant (light/regular/elevated)
@@ -61,6 +63,10 @@ lib/
 │   │   ├── data/                     # Repositorios Supabase (pendiente backend) y simulado DEV
 │   │   ├── domain/                   # ConsentPolicy, InitialSurveyDraft y contrato OnboardingRepository
 │   │   └── presentation/             # OnboardingController, Consent, Profile, Survey 5p y Complete
+│   ├── schedules/
+│   │   ├── data/                     # DevDemoSchedulesRepository y SupabaseSchedulesRepository
+│   │   ├── domain/                   # Entidades Schedule*/Reservation*, ScheduleFailure, SchedulesRepository
+│   │   └── presentation/             # SchedulesController, providers y SchedulesTabScreen (S05-S07)
 │   └── design_preview/presentation/  # Catalogo interno solo DEV (main_design_system.dart)
 ├── l10n/
 ├── shared/widgets/

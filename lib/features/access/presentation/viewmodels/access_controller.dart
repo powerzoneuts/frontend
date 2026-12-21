@@ -10,6 +10,7 @@ import 'package:uts_powerzone/features/access/domain/usecases/access_usecases.da
 import 'package:uts_powerzone/features/access/presentation/providers/access_providers.dart';
 import 'package:uts_powerzone/features/auth/domain/entities/auth_state.dart';
 import 'package:uts_powerzone/features/auth/presentation/viewmodels/auth_controller.dart';
+import 'package:uts_powerzone/features/schedules/presentation/providers/schedules_providers.dart';
 
 /// Estado completo de la vista de Acceso QR y geolocalizacion del estudiante.
 @immutable
@@ -137,6 +138,18 @@ class AccessController extends Notifier<AccessUiState> {
     _isDisposed = false;
     final AuthState authState = ref.watch(authControllerProvider);
     ref.watch(accessRepositoryProvider);
+
+    ref.listen<int>(demoSchedulesRevisionProvider, (int? prev, int next) {
+      if (prev != null && prev != next && !_isDisposed) {
+        _stopTicker();
+        state = state.copyWith(clearActivePass: true, isPassExpired: false);
+        Future<void>.microtask(() {
+          if (!_isDisposed) {
+            refreshOverview();
+          }
+        });
+      }
+    });
 
     ref.onDispose(() {
       _isDisposed = true;
