@@ -1,17 +1,41 @@
-# uts_powerzone_dashboard
+# UTS POWER ZONE — Dashboard Web (`F08-A`)
 
-A new Flutter project.
+Panel operativo en **Flutter Web** para **entrenadores** y **administradores** del gimnasio institucional de las Unidades Tecnológicas de Santander (UTS).
 
-## Getting Started
+> **Estado:** **`F08-A` frontend implementado** en `feature/phase-08-web-dashboard` con demostración aislada (`main_demo.dart`). La integración real con Supabase, Microsoft Entra ID, RLS, Realtime, mapa oficial de geocerca y pruebas E2E móvil ↔ panel corresponde a **`F08-B` (pendiente)**.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Requisitos
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter `3.50.3` / Dart `3.14.3`
+- Navegador Chrome o Edge para ejecución local
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Comandos principales
+
+```powershell
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test -r expanded --concurrency=1
+
+# Compilaciones web
+flutter build web -t lib/main_dev.dart
+flutter build web -t lib/main_demo.dart --dart-define=PZ_DEMO_MODE=true --dart-define=PZ_DEMO_ROLE=admin
+flutter build web -t lib/main_prod.dart
+
+# Ejecución local en Chrome
+flutter run -d chrome -t lib/main_demo.dart --dart-define=PZ_DEMO_ROLE=admin
+flutter run -d chrome -t lib/main_demo.dart --dart-define=PZ_DEMO_ROLE=trainer
+flutter run -d chrome -t lib/main_prod.dart
+```
+
+## Rutas principales
+
+`/login`, `/forbidden`, `/home`, `/attendance`, `/schedules`, `/bookings`, `/users` *(solo admin)*, `/students`, `/exercises`, `/routines`, `/progress` *(solo entrenador asignado)*, `/notices`, `/reports`, `/settings`.
+
+## Documentación
+
+- [ADR-ARQ02-FLUTTER-WEB.md](docs/adr/ADR-ARQ02-FLUTTER-WEB.md)
+- [DASHBOARD_CONTRACTS.md](docs/DASHBOARD_CONTRACTS.md)
+- [AGENTS.md](AGENTS.md)
