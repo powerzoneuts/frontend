@@ -1,7 +1,7 @@
 # AGENTS.md — Dashboard Web UTS POWER ZONE
 
-- **Repositorio independiente:** `D:\power_zone_frontend\dashboard-web` (`uts_powerzone_dashboard`).
-- **App móvil intacta:** Prohibido modificar `D:\power_zone_frontend\frontend` desde tareas del dashboard web.
+- **Monorepo consolidado:** Ubicado en `D:\power_zone_frontend\frontend\dashboard-web` (`uts_powerzone_dashboard`), integrado mediante `git subtree` sin `--squash` (commit `3e88e24` preservado). Sin `.git` anidado.
+- **App móvil intacta:** `pubspec.yaml`, dependencias, pruebas y builds permanecen totalmente independientes entre la raíz móvil y `dashboard-web/`.
 - **Diseño obligatorio:** **Premium Fitness Liquid Glass v1.0** (`DashPalette`, `DashColorTheme`, `Manrope` / `DM Sans`).
 - **Seguridad:**
   - Solo roles verificados `trainer` y `admin` acceden al panel (`student` o rol inválido -> `/forbidden`).

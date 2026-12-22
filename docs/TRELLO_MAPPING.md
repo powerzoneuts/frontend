@@ -62,3 +62,9 @@
   - **RF-05 (perfil institucional y teléfono):** `ProfileTabScreen` (`/profile`) con cabecera institucional de solo lectura, edición de teléfono validada (`InputSanitizers.validatePhone`, demo en memoria vs honesto en `PROD`), apariencia, privacidad, ayuda y cierre de sesión con limpieza de estado.
   - **RF-29 (publicación/segmentación):** fuera de alcance en app estudiante (prevista para backend y dashboard web `F08`).
 - **Contratos y bloqueos:** Documentados en [NOTIFICATION_PROFILE_CONTRACTS.md](NOTIFICATION_PROFILE_CONTRACTS.md). `F07-B` depende de `02-B`, RLS y proveedor push real.
+
+## 8. Consolidación Monorepo y Fase 08 (`F08-A` Frontend — Dashboard Web)
+
+- **Consolidación:** `dashboard-web/` integrado en `https://github.com/powerzoneuts/frontend.git` vía `git subtree` sin `--squash` (preserva `0039c30` móvil y `3e88e24` web, sin `.git` anidado).
+- **Alcance frontend (`F08-A`):** `DASH-01`, `DASH-02`, `RF-21`–`RF-27`, `RF-29`, `RF-32`, `RF-33` preparados en Flutter Web con `PendingBackendDashRepository` honesto para `PROD` y `DevDemoDashRepository` aislado para `DEV Demo`. Ver [dashboard-web/docs/DASHBOARD_CONTRACTS.md](../dashboard-web/docs/DASHBOARD_CONTRACTS.md).
+- **Pendiente (`F08-B` / `F09`):** integración real Supabase/Entra ID/Realtime, mapa oficial de geocerca, capturas en navegador real (`docs/evidence/phase_08/`) y backlog visual móvil (`F04`–`F07`).

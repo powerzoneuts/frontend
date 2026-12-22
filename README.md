@@ -2,7 +2,34 @@
 
 Aplicación móvil institucional para la gestión del gimnasio de las **Unidades Tecnológicas de Santander (UTS)** (Propuesta `65-2026-255`).
 
-> **Estado actual:** **Estándar visual `Premium Fitness Liquid Glass v1.0` consolidado ([docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)) y `F04-A`–`F07-A` implementadas en frontend (app móvil del estudiante consolidada).** Estado por etapa: **Login aprobado visualmente**, **Dashboard `S01` aprobado provisionalmente** como base evolutiva, **Bloque 02-A, Fase 03 y `F04-A`–`F07-A` implementadas** en frontend, **Bloque 02-B y `F04-B`–`F07-B` bloqueados** (pendiente credenciales reales Supabase/Microsoft Entra ID, verificación BD/RLS, RPCs y push real) y **Fase 08 no iniciada**.
+> **Estado actual:** **Monorepo frontend consolidado (`https://github.com/powerzoneuts/frontend.git`).** Contiene la **app móvil del estudiante** (`F00`–`F07-A`) en la raíz y el **dashboard web de entrenadores y administradores** (`F08-A`) en `dashboard-web/`, ambos bajo el estándar **Premium Fitness Liquid Glass v1.0** ([docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)) y con `pubspec.yaml`, dependencias, pruebas y builds independientes. **Bloque `02-B` y `F04-B`–`F08-B` bloqueados** por integración backend real; **Fase 09 no iniciada**.
+
+## Estructura del monorepo
+
+- `./` — **App móvil del estudiante** (Flutter Android: `lib/`, `test/`, `android/`, `pubspec.yaml`).
+- `./dashboard-web/` — **Dashboard web operativo** (Flutter Web: `lib/`, `test/`, `web/`, `pubspec.yaml`, `docs/adr/ADR-ARQ02-FLUTTER-WEB.md`).
+
+### Comandos oficiales
+
+```powershell
+# App móvil (desde la raíz D:\power_zone_frontend\frontend)
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test -r expanded --concurrency=1
+flutter build apk --debug --flavor dev -t lib/main_dev.dart
+flutter build apk --debug --flavor prod -t lib/main_prod.dart
+
+# Dashboard web (desde D:\power_zone_frontend\frontend\dashboard-web)
+cd dashboard-web
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test -r expanded --concurrency=1
+flutter build web -t lib/main_dev.dart
+flutter build web -t lib/main_demo.dart --dart-define=PZ_DEMO_MODE=true --dart-define=PZ_DEMO_ROLE=admin
+flutter build web -t lib/main_prod.dart
+```
 
 ---
 

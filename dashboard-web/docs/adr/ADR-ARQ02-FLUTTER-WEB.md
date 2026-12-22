@@ -1,12 +1,16 @@
-# ADR-ARQ02: Dashboard web independiente en Flutter Web
+# ADR-ARQ02: Dashboard web en Flutter Web dentro del monorepo frontend
 
-- **Estado:** Aceptado (Fase 08-A Frontend)
+- **Estado:** Actualizado y consolidado (Fase 08-A Frontend)
 - **Fecha:** 21 de diciembre de 2026
-- **Contexto:** El sistema UTS POWER ZONE requiere un dashboard operativo para entrenadores y administradores separado de la app móvil del estudiante (`D:\power_zone_frontend\frontend`, commit de referencia `0039c30`).
+- **Contexto:** Inicialmente el dashboard web se creó en un repositorio independiente (`D:\power_zone_frontend\dashboard-web`, commits `214db4f` y `3e88e24`). Por decisión arquitectónica posterior, se consolidó dentro del repositorio oficial `https://github.com/powerzoneuts/frontend.git` bajo la carpeta `dashboard-web/` preservando íntegramente el historial Git de ambos proyectos mediante `git subtree` sin `--squash`.
 
 ## Decisión
 
-Implementar el dashboard web como un proyecto independiente en `D:\power_zone_frontend\dashboard-web` (`uts_powerzone_dashboard`) utilizando **Flutter Web + Dart + Riverpod + GoRouter**, compartiendo el estándar visual **Premium Fitness Liquid Glass v1.0** y manteniendo la misma arquitectura **Feature-First + Clean Architecture + MVVM**.
+Mantener la **app móvil del estudiante** en la raíz (`./`) y el **dashboard web de entrenadores y administradores** en `./dashboard-web/` dentro del mismo repositorio Git, conservando:
+
+- `pubspec.yaml`, `pubspec.lock`, dependencias, pruebas y builds **totalmente independientes**.
+- Cero repositorios `.git` anidados.
+- Historial completo preservado (`0039c30` móvil + `3e88e24` web).
 
 ## Razones
 
