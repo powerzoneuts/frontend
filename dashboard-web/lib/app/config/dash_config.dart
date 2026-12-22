@@ -22,27 +22,37 @@ class DashConfig {
 
   factory DashConfig.dev({bool? demoMode, String? demoRoleCode}) {
     final bool resolvedDemo = demoMode ?? _envDemoMode;
+    const String publishable = String.fromEnvironment(
+      'SUPABASE_PUBLISHABLE_KEY',
+    );
+    const String legacyAnon = String.fromEnvironment('SUPABASE_ANON_KEY');
     return DashConfig(
       environment: DashEnvironment.dev,
       demoMode: resolvedDemo,
       demoRoleCode: (demoRoleCode ?? _envDemoRole).trim().toLowerCase(),
       enableDevSimulation: true,
       supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
-      supabaseAnonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
+      supabaseAnonKey: publishable.isNotEmpty ? publishable : legacyAnon,
     );
   }
 
   factory DashConfig.devDemo({String demoRoleCode = 'admin'}) =>
       DashConfig.dev(demoMode: true, demoRoleCode: demoRoleCode);
 
-  factory DashConfig.prod() => const DashConfig(
-    environment: DashEnvironment.prod,
-    demoMode: false,
-    demoRoleCode: '',
-    enableDevSimulation: false,
-    supabaseUrl: String.fromEnvironment('SUPABASE_URL'),
-    supabaseAnonKey: String.fromEnvironment('SUPABASE_ANON_KEY'),
-  );
+  factory DashConfig.prod() {
+    const String publishable = String.fromEnvironment(
+      'SUPABASE_PUBLISHABLE_KEY',
+    );
+    const String legacyAnon = String.fromEnvironment('SUPABASE_ANON_KEY');
+    return const DashConfig(
+      environment: DashEnvironment.prod,
+      demoMode: false,
+      demoRoleCode: '',
+      enableDevSimulation: false,
+      supabaseUrl: String.fromEnvironment('SUPABASE_URL'),
+      supabaseAnonKey: publishable != '' ? publishable : legacyAnon,
+    );
+  }
 
   final DashEnvironment environment;
   final bool demoMode;

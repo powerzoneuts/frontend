@@ -1,0 +1,6 @@
+﻿"Franja horaria","Cupos reservados","Capacidad","Porcentaje ocupacion","Estado"
+"7:00 a. m. — 8:00 a. m.","16","30","53 %","Activa"
+"9:00 a. m. — 10:00 a. m.","27","30","90 %","Activa"
+"2:00 p. m. — 3:00 p. m.","18","30","60 %","Activa"
+"4:00 p. m. — 5:00 p. m.","30","30","100 %","Llena"
+"6:00 p. m. — 7:00 p. m.","22","30","73 %","Activa"

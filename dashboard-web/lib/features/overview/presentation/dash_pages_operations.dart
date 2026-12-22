@@ -72,49 +72,56 @@ class OverviewPage extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
           ],
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: <Widget>[
-              SizedBox(
-                width: 260,
-                child: DashKpiCard(
-                  label: 'Personas presentes',
-                  value:
-                      '${snap.openAttendanceCount} / ${snap.settings.maxCapacity}',
-                  subtitle: 'Aforo físico en sala',
-                  icon: Icons.groups_rounded,
-                ),
-              ),
-              SizedBox(
-                width: 260,
-                child: DashKpiCard(
-                  label: 'Ocupación física',
-                  value: '${snap.occupancyPercent.toStringAsFixed(0)} %',
-                  subtitle: 'Distinto a cupos de franja',
-                  icon: Icons.pie_chart_outline_rounded,
-                ),
-              ),
-              SizedBox(
-                width: 260,
-                child: DashKpiCard(
-                  label: 'Reservas del día',
-                  value: '${snap.activeBookingsCount}',
-                  subtitle: 'Confirmadas o atendidas',
-                  icon: Icons.event_available_outlined,
-                ),
-              ),
-              SizedBox(
-                width: 260,
-                child: DashKpiCard(
-                  label: 'Asistencias registradas',
-                  value: '${snap.attendances.length}',
-                  subtitle:
-                      'Actualizado ${SpanishDateFormatter.formatTime(snap.lastUpdatedAt)}',
-                  icon: Icons.check_circle_outline_rounded,
-                ),
-              ),
-            ],
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final double w = constraints.maxWidth;
+              final int cols = w >= 860 ? 4 : (w >= 480 ? 2 : 1);
+              final double cardWidth = (w - (16 * (cols - 1))) / cols;
+              return Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: <Widget>[
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Personas presentes',
+                      value:
+                          '${snap.openAttendanceCount} / ${snap.settings.maxCapacity}',
+                      subtitle: 'Aforo físico en sala',
+                      icon: Icons.groups_rounded,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Ocupación física',
+                      value: '${snap.occupancyPercent.toStringAsFixed(0)} %',
+                      subtitle: 'Distinto a cupos de franja',
+                      icon: Icons.pie_chart_outline_rounded,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Reservas del día',
+                      value: '${snap.activeBookingsCount}',
+                      subtitle: 'Confirmadas o atendidas',
+                      icon: Icons.event_available_outlined,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Asistencias registradas',
+                      value: '${snap.attendances.length}',
+                      subtitle:
+                          'Actualizado ${SpanishDateFormatter.formatTime(snap.lastUpdatedAt)}',
+                      icon: Icons.check_circle_outline_rounded,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 24),
           DashCard(

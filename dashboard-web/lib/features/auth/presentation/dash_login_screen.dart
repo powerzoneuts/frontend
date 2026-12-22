@@ -268,6 +268,12 @@ class DashLoginScreen extends ConsumerWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: DashPalette.ink,
+                    disabledBackgroundColor: Colors.white.withValues(
+                      alpha: 0.16,
+                    ),
+                    disabledForegroundColor: Colors.white.withValues(
+                      alpha: 0.78,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),

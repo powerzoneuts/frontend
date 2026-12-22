@@ -603,47 +603,54 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
             ),
             const SizedBox(height: 16),
           ],
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: <Widget>[
-              SizedBox(
-                width: 240,
-                child: DashKpiCard(
-                  label: 'Franjas activas',
-                  value: '$activeSlots / ${snap.slots.length}',
-                  subtitle: 'Horarios vigentes del día',
-                  icon: Icons.schedule_rounded,
-                ),
-              ),
-              SizedBox(
-                width: 240,
-                child: DashKpiCard(
-                  label: 'Cupos reservados',
-                  value: '$totalBookedSpots / $totalCapacity',
-                  subtitle: 'Suma agregada por franja',
-                  icon: Icons.event_available_outlined,
-                ),
-              ),
-              SizedBox(
-                width: 240,
-                child: DashKpiCard(
-                  label: 'Ocupación de reservas',
-                  value: avgOccupancy,
-                  subtitle: 'No equivale a aforo físico',
-                  icon: Icons.bar_chart_rounded,
-                ),
-              ),
-              SizedBox(
-                width: 240,
-                child: DashKpiCard(
-                  label: 'Asistencias del día',
-                  value: '${snap.attendances.length}',
-                  subtitle: '${snap.openAttendanceCount} abiertas en sala',
-                  icon: Icons.groups_outlined,
-                ),
-              ),
-            ],
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final double w = constraints.maxWidth;
+              final int cols = w >= 860 ? 4 : (w >= 480 ? 2 : 1);
+              final double cardWidth = (w - (16 * (cols - 1))) / cols;
+              return Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: <Widget>[
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Franjas activas',
+                      value: '$activeSlots / ${snap.slots.length}',
+                      subtitle: 'Horarios vigentes del día',
+                      icon: Icons.schedule_rounded,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Cupos reservados',
+                      value: '$totalBookedSpots / $totalCapacity',
+                      subtitle: 'Suma agregada por franja',
+                      icon: Icons.event_available_outlined,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Ocupación de reservas',
+                      value: avgOccupancy,
+                      subtitle: 'No equivale a aforo físico',
+                      icon: Icons.bar_chart_rounded,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: DashKpiCard(
+                      label: 'Asistencias del día',
+                      value: '${snap.attendances.length}',
+                      subtitle: '${snap.openAttendanceCount} abiertas en sala',
+                      icon: Icons.groups_outlined,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 20),
           DashCard(

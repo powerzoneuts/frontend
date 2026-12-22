@@ -67,4 +67,4 @@
 
 - **Consolidación:** `dashboard-web/` integrado en `https://github.com/powerzoneuts/frontend.git` vía `git subtree` sin `--squash` (preserva `0039c30` móvil y `3e88e24` web, sin `.git` anidado).
 - **Alcance frontend (`F08-A`):** `DASH-01`, `DASH-02`, `RF-21`–`RF-27`, `RF-29`, `RF-32`, `RF-33` preparados en Flutter Web con `PendingBackendDashRepository` honesto para `PROD` y `DevDemoDashRepository` aislado para `DEV Demo`. Ver [dashboard-web/docs/DASHBOARD_CONTRACTS.md](../dashboard-web/docs/DASHBOARD_CONTRACTS.md).
-- **Pendiente (`F08-B` / `F09`):** integración real Supabase/Entra ID/Realtime, mapa oficial de geocerca, capturas en navegador real (`docs/evidence/phase_08/`) y backlog visual móvil (`F04`–`F07`).
+- **Pendiente (`F08-B` / `F09`):** integración real Supabase/Entra ID/Realtime y mapa oficial de geocerca. El cierre visual web (`F09-A`) ya cuenta con **19 PNGs + 1 CSV verificado** en `docs/evidence/phase_09/web/`; permanecen pendientes las capturas móviles (`M08`–`M13`) y vistas web opcionales por rol (`trainer`, `student` rechazado). Ver [EVIDENCE_INDEX.md](qa/phase_09/EVIDENCE_INDEX.md).
