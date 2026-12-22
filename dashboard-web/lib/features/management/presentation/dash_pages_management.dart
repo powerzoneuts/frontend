@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uts_powerzone_dashboard/app/providers/dash_providers.dart';
 import 'package:uts_powerzone_dashboard/core/data/dash_repository.dart';
 import 'package:uts_powerzone_dashboard/core/models/dash_domain_models.dart';
+import 'package:uts_powerzone_dashboard/core/utils/csv_download.dart';
 import 'package:uts_powerzone_dashboard/core/utils/csv_sanitizer.dart';
 import 'package:uts_powerzone_dashboard/core/utils/spanish_date_formatter.dart';
 import 'package:uts_powerzone_dashboard/features/auth/domain/dash_auth_models.dart';
@@ -536,63 +537,246 @@ class ReportsPage extends ConsumerStatefulWidget {
 }
 
 class _ReportsPageState extends ConsumerState<ReportsPage> {
-  String? _csvPreview;
+  String? _statusMessage;
+  bool _showCsvPreview = false;
+
+  String _localizedSlotState(SlotState state) => switch (state) {
+    SlotState.active => 'Activa',
+    SlotState.full => 'Llena',
+    SlotState.inactive => 'Inactiva',
+  };
+
+  String _buildReportCsv(DashboardSnapshot snap) {
+    return CsvSanitizer.buildCsv(
+      headers: const <String>[
+        'Franja horaria',
+        'Cupos reservados',
+        'Capacidad',
+        'Porcentaje ocupacion',
+        'Estado',
+      ],
+      rows: snap.slots.map((TimeSlot s) {
+        final String pct = s.capacity > 0
+            ? '${(s.bookedCount / s.capacity * 100).toStringAsFixed(0)} %'
+            : '0 %';
+        return <Object?>[
+          s.timeLabel,
+          s.bookedCount,
+          s.capacity,
+          pct,
+          _localizedSlotState(s.state),
+        ];
+      }).toList(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return _withMgmtSnapshot(ref, (DashboardSnapshot snap, _) {
+    return _withMgmtSnapshot(ref, (DashboardSnapshot snap, DashAuthState auth) {
+      final int activeSlots = snap.slots
+          .where((TimeSlot s) => s.state != SlotState.inactive)
+          .length;
+      final int totalBookedSpots = snap.slots.fold<int>(
+        0,
+        (int sum, TimeSlot s) => sum + s.bookedCount,
+      );
+      final int totalCapacity = snap.slots.fold<int>(
+        0,
+        (int sum, TimeSlot s) => sum + s.capacity,
+      );
+      final String avgOccupancy = totalCapacity > 0
+          ? '${(totalBookedSpots / totalCapacity * 100).toStringAsFixed(0)} %'
+          : '—';
+      final String csv = _buildReportCsv(snap);
+
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (snap.isDemo) ...<Widget>[
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: DashBadge(
+                label: 'Reporte operativo de demostración (datos agregados ficticios)',
+                tone: DashBadgeTone.info,
+                icon: Icons.visibility_outlined,
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: <Widget>[
+              SizedBox(
+                width: 240,
+                child: DashKpiCard(
+                  label: 'Franjas activas',
+                  value: '$activeSlots / ${snap.slots.length}',
+                  subtitle: 'Horarios vigentes del día',
+                  icon: Icons.schedule_rounded,
+                ),
+              ),
+              SizedBox(
+                width: 240,
+                child: DashKpiCard(
+                  label: 'Cupos reservados',
+                  value: '$totalBookedSpots / $totalCapacity',
+                  subtitle: 'Suma agregada por franja',
+                  icon: Icons.event_available_outlined,
+                ),
+              ),
+              SizedBox(
+                width: 240,
+                child: DashKpiCard(
+                  label: 'Ocupación de reservas',
+                  value: avgOccupancy,
+                  subtitle: 'No equivale a aforo físico',
+                  icon: Icons.bar_chart_rounded,
+                ),
+              ),
+              SizedBox(
+                width: 240,
+                child: DashKpiCard(
+                  label: 'Asistencias del día',
+                  value: '${snap.attendances.length}',
+                  subtitle: '${snap.openAttendanceCount} abiertas en sala',
+                  icon: Icons.groups_outlined,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
           DashCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
-                  'Resumen operativo',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Franjas activas: ${snap.slots.where((TimeSlot s) => s.state != SlotState.inactive).length} · '
-                  'Reservas totales: ${snap.bookings.length} · '
-                  'Asistencias: ${snap.attendances.length}',
-                ),
-                const SizedBox(height: 14),
-                FilledButton.icon(
-                  onPressed: () {
-                    final String csv = CsvSanitizer.buildCsv(
-                      headers: const <String>[
-                        'Franja',
-                        'Reservas',
-                        'Capacidad',
-                        'Estado',
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Detalle operativo por franja',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Ámbito: ${auth.user?.role.displayLabel ?? '—'} · Muestra detallada en Reservas: ${snap.bookings.length} registros individuales.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
-                      rows: snap.slots
-                          .map(
-                            (TimeSlot s) => <Object?>[
-                              s.timeLabel,
-                              s.bookedCount,
-                              s.capacity,
-                              s.state.name,
-                            ],
-                          )
-                          .toList(),
-                    );
-                    setState(() => _csvPreview = csv);
-                  },
-                  icon: const Icon(Icons.download_outlined, size: 18),
-                  label: const Text('Generar vista previa CSV'),
+                    ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        OutlinedButton.icon(
+                          onPressed: () => setState(
+                            () => _showCsvPreview = !_showCsvPreview,
+                          ),
+                          icon: Icon(
+                            _showCsvPreview
+                                ? Icons.visibility_off_outlined
+                                : Icons.table_view_outlined,
+                            size: 18,
+                          ),
+                          label: Text(
+                            _showCsvPreview ? 'Ocultar CSV' : 'Ver CSV',
+                          ),
+                        ),
+                        FilledButton.icon(
+                          onPressed: () {
+                            final String datePart =
+                                '${snap.lastUpdatedAt.year}${snap.lastUpdatedAt.month.toString().padLeft(2, '0')}${snap.lastUpdatedAt.day.toString().padLeft(2, '0')}';
+                            final String filename =
+                                'uts_powerzone_reporte_$datePart.csv';
+                            final bool downloaded = downloadCsvFile(
+                              filename: filename,
+                              csvContent: csv,
+                            );
+                            setState(() {
+                              _statusMessage = downloaded
+                                  ? 'Archivo descargado: $filename (UTF-8 sanitizado).'
+                                  : 'CSV preparado ($filename). La descarga directa solo opera en navegador web.';
+                            });
+                          },
+                          icon: const Icon(Icons.download_rounded, size: 18),
+                          label: const Text('Descargar CSV'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                if (_statusMessage != null) ...<Widget>[
+                  const SizedBox(height: 12),
+                  DashBadge(
+                    label: _statusMessage!,
+                    tone: DashBadgeTone.success,
+                    icon: Icons.check_circle_outline,
+                  ),
+                ],
+                const SizedBox(height: 14),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: DataTable(
+                    columns: const <DataColumn>[
+                      DataColumn(label: Text('Franja horaria')),
+                      DataColumn(label: Text('Cupos reservados')),
+                      DataColumn(label: Text('Capacidad')),
+                      DataColumn(label: Text('Ocupación')),
+                      DataColumn(label: Text('Estado')),
+                    ],
+                    rows: snap.slots.map((TimeSlot s) {
+                      final String pct = s.capacity > 0
+                          ? '${(s.bookedCount / s.capacity * 100).toStringAsFixed(0)} %'
+                          : '—';
+                      return DataRow(
+                        cells: <DataCell>[
+                          DataCell(Text(s.timeLabel)),
+                          DataCell(Text('${s.bookedCount}')),
+                          DataCell(Text('${s.capacity}')),
+                          DataCell(Text(pct)),
+                          DataCell(
+                            DashBadge(
+                              label: _localizedSlotState(s.state),
+                              tone: switch (s.state) {
+                                SlotState.active => DashBadgeTone.success,
+                                SlotState.full => DashBadgeTone.warning,
+                                SlotState.inactive => DashBadgeTone.neutral,
+                              },
+                            ),
+                          ),
+                        ],
+                      );
+                    }).toList(),
+                  ),
                 ),
               ],
             ),
           ),
-          if (_csvPreview != null) ...<Widget>[
+          if (_showCsvPreview) ...<Widget>[
             const SizedBox(height: 16),
             DashCard(
-              child: SelectableText(
-                _csvPreview!,
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Vista previa de exportación CSV (sanitizada)',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  SelectableText(
+                    csv,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

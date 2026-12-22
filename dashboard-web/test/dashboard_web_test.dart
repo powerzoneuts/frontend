@@ -232,6 +232,68 @@ void main() {
         await tester.tap(find.byTooltip('Cambiar a modo oscuro'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+
+        // Navegar a Reportes: tabla legible, KPIs y CSV localizado.
+        await tester.ensureVisible(find.text('Reportes'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Reportes'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Detalle operativo por franja'), findsOneWidget);
+        expect(find.text('Cupos reservados'), findsWidgets);
+        expect(find.text('Descargar CSV'), findsOneWidget);
+        expect(find.text('Activa'), findsWidgets);
+
+        await tester.tap(find.text('Ver CSV'));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('Vista previa de exportación CSV'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('"active"'), findsNothing);
+
+        // Admin no accede a registros fisicos privados de Progreso.
+        await tester.ensureVisible(find.text('Progreso'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Progreso'));
+        await tester.pumpAndSettle();
+        expect(find.text('Acceso restringido por privacidad'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'trainer demo accesses private progress at compact 768x900 without overflow',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(768, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              dashConfigProvider.overrideWithValue(
+                DashConfig.devDemo(demoRoleCode: 'trainer'),
+              ),
+            ],
+            child: const DashApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continuar con Microsoft'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // En 768px la barra lateral se colapsa en un Drawer accesible.
+        await tester.tap(find.byTooltip('Abrir menú'));
+        await tester.pumpAndSettle();
+        expect(find.text('Usuarios y roles'), findsNothing);
+        await tester.ensureVisible(find.text('Progreso'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Progreso'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Camila Torres'), findsWidgets);
       },
     );
   });

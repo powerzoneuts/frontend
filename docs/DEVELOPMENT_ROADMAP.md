@@ -13,7 +13,7 @@ Las fases técnicas complementan los sprints originales del tablero Trello y del
 | **06** | **Rutinas y progreso físico** | **F06-A implementado en frontend** (puerta técnica validada: `dart format` 0 cambios, `flutter analyze` 0 issues, suite completa **79/79**) dentro de `/routines` y `/progress` (`F06-B` backend pendiente de `02-B`, `RF-32`/`RF-33` y RLS; ver [TRAINING_PROGRESS_CONTRACTS.md](TRAINING_PROGRESS_CONTRACTS.md)) |
 | **07** | **Notificaciones y perfil** | **F07-A implementado en frontend** dentro de `/notices`, `/profile` y `/profile/notifications` (`F07-B` backend/push pendiente de `02-B`, `RF-29` y proveedor push; ver [NOTIFICATION_PROFILE_CONTRACTS.md](NOTIFICATION_PROFILE_CONTRACTS.md)) |
 | **08** | **Dashboard web** | **F08-A implementado y consolidado en monorepo** (`dashboard-web/`, historial preservado vía `git subtree` sin `--squash`; `F08-B` backend/Realtime/mapa pendiente de `02-B`; ver [DASHBOARD_CONTRACTS.md](../dashboard-web/docs/DASHBOARD_CONTRACTS.md)) |
-| 09 | QA y optimización final | Pendiente |
+| **09** | **QA y optimización final** | **F09-A frontend ejecutada** (reportes web/CSV corregidos, sidebar clipped, `86/86` móvil + `8/8` web, handoff listo; ver [INFORME_F09_A.md](qa/phase_09/INFORME_F09_A.md)). Integración real (`02-B`, `F04-B`–`F08-B`), evidencias visuales faltantes (`phase_07/`, `phase_08/`) y QA con usuarios/dispositivos físicos pendientes. |
 
 > **Regla de control:** No está permitido iniciar la Fase 08 ni implementar funcionalidades de fases posteriores sin aprobación explícita.
 

@@ -256,37 +256,42 @@ class _SidebarContent extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              children: items.map((_NavItem item) {
-                final bool selected = location == item.route;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
-                  child: ListTile(
-                    dense: true,
-                    selected: selected,
-                    selectedTileColor: c.brandPrimary.withValues(alpha: 0.14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    leading: Icon(
-                      item.icon,
-                      size: 20,
-                      color: selected ? c.brandPrimary : c.textSecondary,
-                    ),
-                    title: Text(
-                      item.label,
-                      style: TextStyle(
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                        color: selected ? c.textPrimary : c.textSecondary,
+            child: ClipRect(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                children: items.map((_NavItem item) {
+                  final bool selected = location == item.route;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 2),
+                    child: ListTile(
+                      dense: true,
+                      selected: selected,
+                      selectedTileColor: c.brandPrimary.withValues(alpha: 0.14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
                       ),
+                      leading: Icon(
+                        item.icon,
+                        size: 20,
+                        color: selected ? c.brandPrimary : c.textSecondary,
+                      ),
+                      title: Text(
+                        item.label,
+                        style: TextStyle(
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: selected ? c.textPrimary : c.textSecondary,
+                        ),
+                      ),
+                      onTap: () => onNavigate(item.route),
                     ),
-                    onTap: () => onNavigate(item.route),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
           ),
           Divider(height: 1, color: c.border),
