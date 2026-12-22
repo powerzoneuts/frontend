@@ -74,8 +74,8 @@ void main() {
         await tester.tap(find.text('Avisos'));
         await tester.pumpAndSettle();
         expect(find.text('Todos'), findsOneWidget);
-        expect(find.text('No leídos'), findsOneWidget);
-        await tester.tap(find.text('No leídos'));
+        expect(find.textContaining('No leídos'), findsOneWidget);
+        await tester.tap(find.textContaining('No leídos'));
         await tester.pumpAndSettle();
         expect(
           find.text('Recordatorio de carné institucional y toalla personal'),

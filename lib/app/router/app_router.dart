@@ -17,8 +17,9 @@ import 'package:uts_powerzone/features/auth/presentation/viewmodels/auth_control
 import 'package:uts_powerzone/features/design_preview/presentation/design_preview_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/home_dashboard_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/home_shell_screen.dart';
-import 'package:uts_powerzone/features/home/presentation/screens/notices_tab_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/profile_tab_screen.dart';
+import 'package:uts_powerzone/features/notifications/presentation/screens/notices_tab_screen.dart';
+import 'package:uts_powerzone/features/notifications/presentation/screens/notification_preferences_screen.dart';
 import 'package:uts_powerzone/features/schedules/presentation/screens/schedules_tab_screen.dart';
 import 'package:uts_powerzone/features/training/presentation/screens/progress_screen.dart';
 import 'package:uts_powerzone/features/training/presentation/screens/routines_screen.dart';
@@ -46,6 +47,7 @@ const Set<String> _knownRoutes = <String>{
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
+  AppRoutes.notificationPreferences,
   AppRoutes.routines,
   AppRoutes.progress,
 };
@@ -64,6 +66,7 @@ const Set<String> _protectedRoutes = <String>{
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
+  AppRoutes.notificationPreferences,
   AppRoutes.routines,
   AppRoutes.progress,
 };
@@ -75,6 +78,7 @@ const Set<String> _authenticatedShellRoutes = <String>{
   AppRoutes.schedules,
   AppRoutes.notices,
   AppRoutes.profile,
+  AppRoutes.notificationPreferences,
   AppRoutes.routines,
   AppRoutes.progress,
   AppRoutes.onboardingComplete,
@@ -288,6 +292,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.progress,
         builder: (BuildContext context, GoRouterState state) =>
             const ProgressScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notificationPreferences,
+        builder: (BuildContext context, GoRouterState state) =>
+            const NotificationPreferencesScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder:

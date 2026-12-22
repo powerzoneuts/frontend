@@ -52,4 +52,13 @@
   - **RF-35 / RF-36 (progreso físico privado y gráfica):** Pantalla secundaria `/progress` (`ProgressScreen`) con filtro cronológico (`30 días`, `90 días`, `Todo`), gráfica neutral `WeightEvolutionChart` (0, 1 y N puntos con alternativa textual), histórico exacto, formulario `Registrar progreso` con validación `es_CO`, borrador en sesión y prevención de doble envío.
   - **RF-32 / RF-33 (dependencias backend/web `F08`):** Sin generador automático ni CRUD de entrenador en la app móvil.
 - **Contratos y bloqueos:** Documentados en [TRAINING_PROGRESS_CONTRACTS.md](TRAINING_PROGRESS_CONTRACTS.md). `F06-B` depende del **Bloque 02-B**, RLS y contratos reales de `physical_records`, catálogo y asignación.
-- **Backlog de evidencias QA pendientes (`F09`):** escáner por rol autorizado en dispositivo físico, ingreso/salida y rechazos QR restantes (`F04`), confirmación/modificación atómica/sede cerrada/llena/PROD *fail-closed* (`F05`), y escenarios adicionales de teclado/errores de red (`F06`).
+- **Backlog de evidencias QA pendientes (`F09`):** escáner por rol autorizado en dispositivo físico, ingreso/salida y rechazos QR restantes (`F04`), confirmación/modificación atómica/sede cerrada/llena/PROD *fail-closed* (`F05`), escenarios adicionales de `Mi progreso`/teclado/errores de red (`F06`) y diálogo real de permiso de notificaciones/push en dispositivo físico (`F07`).
+
+## 7. Trazabilidad de Fase 07 (`F07-A` Frontend — Notificaciones, Avisos y Perfil)
+
+- **Alcance implementado en `F07-A`:**
+  - **RF-30 (bandeja unificada y contador compartido):** `NoticesTabScreen` (`/notices`) y `NoticesController` sincronizados con campana y `Novedades institucionales` de `Inicio` (`noticesRevisionProvider`), filtros `Todos`/`No leídos`, detalle en hoja inferior con lista blanca `NoticeTargetRoute`, deduplicación por ID y paginación.
+  - **RF-31 / RF-28 (preferencias y permiso del sistema):** `NotificationPreferencesScreen` (`/profile/notifications`) separando preferencias de cuenta, permiso del sistema (`PermissionHandlerNotificationService`) y estado push pendiente (`F07-B`).
+  - **RF-05 (perfil institucional y teléfono):** `ProfileTabScreen` (`/profile`) con cabecera institucional de solo lectura, edición de teléfono validada (`InputSanitizers.validatePhone`, demo en memoria vs honesto en `PROD`), apariencia, privacidad, ayuda y cierre de sesión con limpieza de estado.
+  - **RF-29 (publicación/segmentación):** fuera de alcance en app estudiante (prevista para backend y dashboard web `F08`).
+- **Contratos y bloqueos:** Documentados en [NOTIFICATION_PROFILE_CONTRACTS.md](NOTIFICATION_PROFILE_CONTRACTS.md). `F07-B` depende de `02-B`, RLS y proveedor push real.

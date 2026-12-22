@@ -9,6 +9,7 @@ import 'package:uts_powerzone/features/home/data/repositories/dev_demo_home_dash
 import 'package:uts_powerzone/features/home/data/repositories/supabase_home_dashboard_repository.dart';
 import 'package:uts_powerzone/features/home/domain/entities/student_dashboard_summary.dart';
 import 'package:uts_powerzone/features/home/domain/repositories/home_dashboard_repository.dart';
+import 'package:uts_powerzone/features/notifications/presentation/providers/notifications_providers.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/viewmodels/onboarding_controller.dart';
 import 'package:uts_powerzone/features/schedules/presentation/providers/schedules_providers.dart';
 import 'package:uts_powerzone/features/training/presentation/providers/training_providers.dart';
@@ -23,10 +24,13 @@ final Provider<HomeDashboardRepository> homeDashboardRepositoryProvider =
       if (simActive) {
         final demoSchedules = ref.watch(devDemoSchedulesRepositoryProvider);
         final demoRoutines = ref.watch(devDemoRoutinesRepositoryProvider);
+        final demoNotices = ref.watch(devDemoNotificationsRepositoryProvider);
         final clock = ref.watch(schedulesClockProvider);
         return DevDemoHomeDashboardRepository(
           nextReservationResolver: demoSchedules?.currentNextReservation,
           routineTitleResolver: demoRoutines?.currentCardTitle,
+          unreadNoticesCountResolver: demoNotices?.currentUnreadCount,
+          noticePreviewsResolver: demoNotices?.currentPreviews,
           nowProvider: clock,
         );
       }
@@ -39,6 +43,7 @@ final Provider<HomeDashboardRepository> homeDashboardRepositoryProvider =
 final FutureProvider<StudentDashboardSummary> homeDashboardSummaryProvider =
     FutureProvider<StudentDashboardSummary>((Ref ref) async {
       ref.watch(demoSchedulesRevisionProvider);
+      ref.watch(noticesRevisionProvider);
       final HomeDashboardRepository repository = ref.watch(
         homeDashboardRepositoryProvider,
       );

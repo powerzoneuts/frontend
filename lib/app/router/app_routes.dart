@@ -23,6 +23,7 @@ abstract final class AppRoutes {
   static const String schedules = '/schedules';
   static const String notices = '/notices';
   static const String profile = '/profile';
+  static const String notificationPreferences = '/profile/notifications';
   static const String routines = '/routines';
   static const String progress = '/progress';
 }

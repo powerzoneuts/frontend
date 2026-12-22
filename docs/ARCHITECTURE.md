@@ -59,6 +59,10 @@ lib/
 │   │   ├── data/                     # DevDemoHomeDashboardRepository y SupabaseHomeDashboardRepository
 │   │   ├── domain/                   # StudentDashboardSummary y contrato HomeDashboardRepository
 │   │   └── presentation/             # Shell 5 pestanas Liquid Glass, Dashboard S01 y subvistas
+│   ├── notifications/
+│   │   ├── data/                     # DevDemo/Supabase NotificationsRepository y permission_handler
+│   │   ├── domain/                   # Entidades NoticeItem, NoticeTargetRoute, preferencias y contratos
+│   │   └── presentation/             # NoticesController, NotificationPreferencesController y pantallas
 │   ├── onboarding/
 │   │   ├── data/                     # Repositorios Supabase (pendiente backend) y simulado DEV
 │   │   ├── domain/                   # ConsentPolicy, InitialSurveyDraft y contrato OnboardingRepository

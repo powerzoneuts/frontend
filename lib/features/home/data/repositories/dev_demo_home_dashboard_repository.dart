@@ -1,6 +1,7 @@
 import 'package:uts_powerzone/core/utils/spanish_date_formatter.dart';
 import 'package:uts_powerzone/features/home/domain/entities/student_dashboard_summary.dart';
 import 'package:uts_powerzone/features/home/domain/repositories/home_dashboard_repository.dart';
+import 'package:uts_powerzone/features/notifications/domain/entities/notification_models.dart';
 import 'package:uts_powerzone/features/schedules/domain/entities/schedule_models.dart';
 
 /// Repositorio de demostracion exclusivo del ambiente DEV (`main_demo.dart`).
@@ -11,11 +12,15 @@ class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
   const DevDemoHomeDashboardRepository({
     this.nextReservationResolver,
     this.routineTitleResolver,
+    this.unreadNoticesCountResolver,
+    this.noticePreviewsResolver,
     this.nowProvider,
   });
 
   final ReservationRecord? Function()? nextReservationResolver;
   final String Function()? routineTitleResolver;
+  final int Function()? unreadNoticesCountResolver;
+  final List<NoticeItem> Function({int limit})? noticePreviewsResolver;
   final DateTime Function()? nowProvider;
 
   @override
@@ -61,23 +66,40 @@ class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
         highlightValue: '3 sesiones',
         subtitle: 'Seguimiento referencial en demostración',
       ),
-      notices: const <InstitutionalNoticePreview>[
-        InstitutionalNoticePreview(
-          id: 'demo-notice-1',
-          title: 'Recordatorio de carné institucional y toalla personal',
-          summary: 'Para el ingreso regular al gimnasio UTS se recomienda asistir con hidratación y toalla individual.',
-          publishedLabel: 'Hoy',
-          isUnread: true,
-        ),
-        InstitutionalNoticePreview(
-          id: 'demo-notice-2',
-          title: 'Franjas de mayor afluencia en jornada de la tarde',
-          summary: 'Entre las 4:00 p. m. y 6:00 p. m. se registra mayor ocupación; planifica tu asistencia con anticipación.',
-          publishedLabel: 'Ayer',
-          isUnread: true,
-        ),
-      ],
-      unreadNoticesCount: 2,
+      notices: noticePreviewsResolver != null
+          ? noticePreviewsResolver!(limit: 2)
+                .map(
+                  (NoticeItem item) => InstitutionalNoticePreview(
+                    id: item.id,
+                    title: item.title,
+                    summary: item.summary,
+                    publishedLabel: SpanishDateFormatter.relativeDayLabel(
+                      item.publishedAt,
+                      now,
+                    ),
+                    isUnread: !item.isRead,
+                  ),
+                )
+                .toList(growable: false)
+          : const <InstitutionalNoticePreview>[
+              InstitutionalNoticePreview(
+                id: 'demo-notice-1',
+                title: 'Recordatorio de carné institucional y toalla personal',
+                summary: 'Para el ingreso regular al gimnasio UTS se recomienda asistir con hidratación y toalla individual.',
+                publishedLabel: 'Hoy',
+                isUnread: true,
+              ),
+              InstitutionalNoticePreview(
+                id: 'demo-notice-2',
+                title: 'Franjas de mayor afluencia en jornada de la tarde',
+                summary: 'Entre las 4:00 p. m. y 6:00 p. m. se registra mayor ocupación; planifica tu asistencia con anticipación.',
+                publishedLabel: 'Ayer',
+                isUnread: true,
+              ),
+            ],
+      unreadNoticesCount: unreadNoticesCountResolver != null
+          ? unreadNoticesCountResolver!()
+          : 2,
       isDemoData: true,
       isBackendPending: false,
     );

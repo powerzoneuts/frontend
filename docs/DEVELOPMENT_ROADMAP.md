@@ -10,12 +10,12 @@ Las fases técnicas complementan los sprints originales del tablero Trello y del
 | **03** | **Inicio y navegación principal** | **Implementada en frontend** · **Dashboard `S01` aprobado provisionalmente** como base evolutiva + Shell 5 destinos Liquid Glass |
 | **04** | **Acceso QR y geolocalización** | **F04-A implementado en frontend** dentro de `/access` y `/access/scanner` (`F04-B` backend pendiente de `02-B`, reservas y contratos reales; ver [ACCESS_CONTRACTS.md](ACCESS_CONTRACTS.md)) |
 | **05** | **Horarios y reservas** | **F05-A implementado en frontend** dentro de `/schedules` (Disponibilidad, confirmación, Mis reservas, cancelación/modificación segura y sincronización con Inicio/Acceso; `F05-B` backend pendiente de `02-B` y RPCs reales; ver [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md)) |
-| **06** | **Rutinas y progreso físico** | **F06-A implementado en frontend** dentro de `/routines` y `/progress` (`F06-B` backend pendiente de `02-B`, `RF-32`/`RF-33` y RLS; ver [TRAINING_PROGRESS_CONTRACTS.md](TRAINING_PROGRESS_CONTRACTS.md)) |
-| 07 | Notificaciones y perfil | Pendiente (evolucionará en `Avisos` y `Perfil`) |
+| **06** | **Rutinas y progreso físico** | **F06-A implementado en frontend** (puerta técnica validada: `dart format` 0 cambios, `flutter analyze` 0 issues, suite completa **79/79**) dentro de `/routines` y `/progress` (`F06-B` backend pendiente de `02-B`, `RF-32`/`RF-33` y RLS; ver [TRAINING_PROGRESS_CONTRACTS.md](TRAINING_PROGRESS_CONTRACTS.md)) |
+| **07** | **Notificaciones y perfil** | **F07-A implementado en frontend** dentro de `/notices`, `/profile` y `/profile/notifications` (`F07-B` backend/push pendiente de `02-B`, `RF-29` y proveedor push; ver [NOTIFICATION_PROFILE_CONTRACTS.md](NOTIFICATION_PROFILE_CONTRACTS.md)) |
 | 08 | Dashboard web | Pendiente |
 | 09 | QA y optimización final | Pendiente |
 
-> **Regla de control:** No está permitido iniciar la Fase 07 ni implementar funcionalidades de fases posteriores sin aprobación explícita.
+> **Regla de control:** No está permitido iniciar la Fase 08 ni implementar funcionalidades de fases posteriores sin aprobación explícita.
 
 ## Directiva Permanente de Desarrollo Incremental
 

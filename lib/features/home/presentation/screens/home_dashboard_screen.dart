@@ -228,16 +228,15 @@ class HomeDashboardScreen extends ConsumerWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: <Widget>[
-                                          Row(
+                                          Wrap(
+                                            spacing: AppSpacing.s8,
+                                            runSpacing: AppSpacing.s4,
+                                            crossAxisAlignment:
+                                                WrapCrossAlignment.center,
                                             children: <Widget>[
-                                              Expanded(
-                                                child: PzText(
-                                                  item.title,
-                                                  variant: PzTextVariant.label,
-                                                ),
-                                              ),
-                                              const SizedBox(
-                                                width: AppSpacing.s8,
+                                              PzText(
+                                                item.title,
+                                                variant: PzTextVariant.label,
                                               ),
                                               PzText(
                                                 item.publishedLabel,
