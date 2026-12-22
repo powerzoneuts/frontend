@@ -11,6 +11,7 @@
 | Unitarias / Widget | Lógica de dominio, repositorios, guardas, aislamiento `DEV Demo`/`PROD`, accesibilidad `360×640` `1.6×` y `768×900`/`1280×720` | Ejecutado en ambos clientes |
 | Compilaciones locales | `flutter build apk` (móvil) y `flutter build web` (web) sin firma institucional | Ejecutado |
 | Evidencia visual previa | Capturas reales en `Pixel_8` guardadas en `docs/evidence/visual_refinement/`, `phase_04/`, `phase_05/` y `phase_06/` | Preservadas |
-| Evidencia visual web (`F09-A`) | 19 capturas reales en Chromium (`1280×720`, `768×900`, claro/oscuro, `DEMO`/`PROD`) + descarga CSV verificada (`239-187-191`) en `docs/evidence/phase_09/web/` | Ejecutado y verificado |
-| Evidencia visual pendiente | `docs/evidence/phase_07/`, `Mi progreso` / `escáner` físico (`M08`–`M13`) y vistas web opcionales (`trainer`, `student` rechazado) | Registrado en [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) |
+| Evidencia visual web (`F09-A`) | 22 capturas reales en Chromium (`1280×720`, `768×900`, claro/oscuro, `admin`/`trainer`/`student`/`PROD`) + descarga CSV verificada (`239-187-191`) en `docs/evidence/phase_09/web/` | Ejecutado y verificado |
+| Evidencia visual móvil (`F09-A`) | 9 capturas reales en `Pixel_8` (`1080×2400`, `M08`–`M13` claro/oscuro, `Reducir transparencia`, `Preferencias`, formulario `Registrar progreso`) en `docs/evidence/phase_09/mobile/` | Ejecutado y verificado |
+| Pendientes externos | Escaneo QR con cámara física en hardware real, backend real Supabase/Entra ID/Realtime/FCM, SUS y firma APK | Fuera de alcance local |
 | Backend real / E2E / SUS | RLS, Realtime `<= 3 s`, QR firmado `<= 2 s`, push FCM y pruebas con usuarios reales | No ejecutado (bloqueado por backend) |

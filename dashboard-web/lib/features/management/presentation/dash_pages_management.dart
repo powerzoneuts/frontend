@@ -270,7 +270,9 @@ class RoutinesPage extends ConsumerWidget {
                             tone: DashBadgeTone.info,
                           ),
                           DashBadge(
-                            label: '${r.exercises.length} ejercicios',
+                            label: r.exercises.length == 1
+                                ? '1 ejercicio'
+                                : '${r.exercises.length} ejercicios',
                             tone: DashBadgeTone.neutral,
                           ),
                         ],
