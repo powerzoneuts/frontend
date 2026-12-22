@@ -67,6 +67,10 @@ lib/
 │   │   ├── data/                     # DevDemoSchedulesRepository y SupabaseSchedulesRepository
 │   │   ├── domain/                   # Entidades Schedule*/Reservation*, ScheduleFailure, SchedulesRepository
 │   │   └── presentation/             # SchedulesController, providers y SchedulesTabScreen (S05-S07)
+│   ├── training/
+│   │   ├── data/                     # DevDemo/Supabase para Routines y Progress
+│   │   ├── domain/                   # Entidades DailyRoutinePlan, PhysicalProgressRecord, repositorios
+│   │   └── presentation/             # RoutinesScreen, ProgressScreen, WeightEvolutionChart y ViewModels
 │   └── design_preview/presentation/  # Catalogo interno solo DEV (main_design_system.dart)
 ├── l10n/
 ├── shared/widgets/

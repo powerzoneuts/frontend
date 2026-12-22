@@ -13,6 +13,12 @@ const String _envDemoAccessScenario = String.fromEnvironment(
 const String _envDemoScheduleScenario = String.fromEnvironment(
   'PZ_DEMO_SCHEDULE_SCENARIO',
 );
+const String _envDemoRoutineScenario = String.fromEnvironment(
+  'PZ_DEMO_ROUTINE_SCENARIO',
+);
+const String _envDemoProgressScenario = String.fromEnvironment(
+  'PZ_DEMO_PROGRESS_SCENARIO',
+);
 
 /// Configuracion centralizada por ambiente (`dev` / `prod`).
 ///
@@ -33,6 +39,8 @@ class AppConfig {
     required this.demoScenarioCode,
     this.demoAccessScenarioCode = '',
     this.demoScheduleScenarioCode = '',
+    this.demoRoutineScenarioCode = '',
+    this.demoProgressScenarioCode = '',
     required this.initialRoute,
     required this.localeCode,
     required this.functionalTimeZone,
@@ -46,6 +54,8 @@ class AppConfig {
     String? demoScenarioCode,
     String? demoAccessScenarioCode,
     String? demoScheduleScenarioCode,
+    String? demoRoutineScenarioCode,
+    String? demoProgressScenarioCode,
   }) {
     final bool resolvedDemo = demoMode ?? _envDemoMode;
     final bool resolvedCatalog = openDesignCatalog ?? _envDesignCatalog;
@@ -64,6 +74,10 @@ class AppConfig {
       demoAccessScenarioCode: demoAccessScenarioCode ?? _envDemoAccessScenario,
       demoScheduleScenarioCode:
           demoScheduleScenarioCode ?? _envDemoScheduleScenario,
+      demoRoutineScenarioCode:
+          demoRoutineScenarioCode ?? _envDemoRoutineScenario,
+      demoProgressScenarioCode:
+          demoProgressScenarioCode ?? _envDemoProgressScenario,
       initialRoute: resolvedCatalog ? AppRoutes.designPreview : AppRoutes.login,
       localeCode: 'es_CO',
       functionalTimeZone: AppConstants.functionalTimeZone,
@@ -77,6 +91,8 @@ class AppConfig {
     String demoScenarioCode = 'new_student',
     String demoAccessScenarioCode = 'ready',
     String demoScheduleScenarioCode = 'standard',
+    String demoRoutineScenarioCode = 'assigned',
+    String demoProgressScenarioCode = 'multiple',
   }) => AppConfig.dev(
     supabase: supabase,
     demoMode: true,
@@ -84,6 +100,8 @@ class AppConfig {
     demoScenarioCode: demoScenarioCode,
     demoAccessScenarioCode: demoAccessScenarioCode,
     demoScheduleScenarioCode: demoScheduleScenarioCode,
+    demoRoutineScenarioCode: demoRoutineScenarioCode,
+    demoProgressScenarioCode: demoProgressScenarioCode,
   );
 
   /// Punto de entrada DEV aislado para el catalogo interno del Design System.
@@ -107,6 +125,8 @@ class AppConfig {
     demoScenarioCode: '',
     demoAccessScenarioCode: '',
     demoScheduleScenarioCode: '',
+    demoRoutineScenarioCode: '',
+    demoProgressScenarioCode: '',
     initialRoute: AppRoutes.login,
     localeCode: 'es_CO',
     functionalTimeZone: AppConstants.functionalTimeZone,
@@ -123,6 +143,8 @@ class AppConfig {
   final String demoScenarioCode;
   final String demoAccessScenarioCode;
   final String demoScheduleScenarioCode;
+  final String demoRoutineScenarioCode;
+  final String demoProgressScenarioCode;
   final String initialRoute;
   final String localeCode;
   final String functionalTimeZone;

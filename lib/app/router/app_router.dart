@@ -20,7 +20,8 @@ import 'package:uts_powerzone/features/home/presentation/screens/home_shell_scre
 import 'package:uts_powerzone/features/home/presentation/screens/notices_tab_screen.dart';
 import 'package:uts_powerzone/features/home/presentation/screens/profile_tab_screen.dart';
 import 'package:uts_powerzone/features/schedules/presentation/screens/schedules_tab_screen.dart';
-import 'package:uts_powerzone/features/home/presentation/screens/training_module_preview_screen.dart';
+import 'package:uts_powerzone/features/training/presentation/screens/progress_screen.dart';
+import 'package:uts_powerzone/features/training/presentation/screens/routines_screen.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/screens/consent_screen.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/screens/initial_profile_screen.dart';
 import 'package:uts_powerzone/features/onboarding/presentation/screens/initial_survey_screen.dart';
@@ -281,12 +282,12 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       GoRoute(
         path: AppRoutes.routines,
         builder: (BuildContext context, GoRouterState state) =>
-            const TrainingModulePreviewScreen(isProgress: false),
+            const RoutinesScreen(),
       ),
       GoRoute(
         path: AppRoutes.progress,
         builder: (BuildContext context, GoRouterState state) =>
-            const TrainingModulePreviewScreen(isProgress: true),
+            const ProgressScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder:

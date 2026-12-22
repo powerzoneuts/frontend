@@ -44,3 +44,12 @@
   - **RF-07 / RF-11 (dependientes de backend):** Consumo de reglas (`bookingHorizonDays`, `maxWeeklyBookings`, `supportsAtomicModification`, `cancellationCutoffMinutes`) y estado de indisponibilidad honesta en `SupabaseSchedulesRepository` sin inventar reglas institucionales.
   - **Coordinación `Inicio` / `Horarios` / `Acceso` (`RF-13`–`RF-19`):** Almacén compartido en `DEV Demo` (`DevDemoSchedulesRepository` + `demoSchedulesRevisionProvider`) y coherencia de fechas relativas; cancelar la reserva de hoy limpia `Próxima reserva` e impide generar QR vigente; una reserva futura no habilita QR para hoy.
 - **Contratos provisionales y bloqueos:** Documentados en [RESERVATION_CONTRACTS.md](RESERVATION_CONTRACTS.md). La integración real (`F05-B`) depende del **Bloque 02-B**, tablas/políticas RLS y RPCs transaccionales en Supabase.
+
+## 6. Trazabilidad de Fase 06 (`F06-A` Frontend — Rutinas y Progreso Físico)
+
+- **Alcance implementado en `F06-A`:**
+  - **RF-34 (consulta de rutina diaria asignada):** Pantalla secundaria `/routines` (`RoutinesScreen`) con estados diferenciados (`assigned`, `restDay`, `notAssigned`, `emptyPlan`, `updated`, carga, error y pendiente backend) y hoja `Ver ejercicio`.
+  - **RF-35 / RF-36 (progreso físico privado y gráfica):** Pantalla secundaria `/progress` (`ProgressScreen`) con filtro cronológico (`30 días`, `90 días`, `Todo`), gráfica neutral `WeightEvolutionChart` (0, 1 y N puntos con alternativa textual), histórico exacto, formulario `Registrar progreso` con validación `es_CO`, borrador en sesión y prevención de doble envío.
+  - **RF-32 / RF-33 (dependencias backend/web `F08`):** Sin generador automático ni CRUD de entrenador en la app móvil.
+- **Contratos y bloqueos:** Documentados en [TRAINING_PROGRESS_CONTRACTS.md](TRAINING_PROGRESS_CONTRACTS.md). `F06-B` depende del **Bloque 02-B**, RLS y contratos reales de `physical_records`, catálogo y asignación.
+- **Backlog de evidencias QA pendientes (`F09`):** escáner por rol autorizado en dispositivo físico, ingreso/salida y rechazos QR restantes (`F04`), confirmación/modificación atómica/sede cerrada/llena/PROD *fail-closed* (`F05`), y escenarios adicionales de teclado/errores de red (`F06`).

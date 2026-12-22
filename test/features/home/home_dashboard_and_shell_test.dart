@@ -57,11 +57,8 @@ void main() {
         await tester.ensureVisible(find.text('Rutinas'));
         await tester.tap(find.text('Rutinas'));
         await tester.pumpAndSettle();
-        expect(
-          find.text('Rutinas de entrenamiento en preparación'),
-          findsOneWidget,
-        );
-        await tester.tap(find.text('Volver al inicio'));
+        expect(find.text('Mi rutina'), findsOneWidget);
+        await tester.tap(find.byTooltip('Regresar'));
         await tester.pumpAndSettle();
 
         // Navegacion por las 5 pestanas permanentes.

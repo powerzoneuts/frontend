@@ -2,7 +2,7 @@
 
 Aplicación móvil institucional para la gestión del gimnasio de las **Unidades Tecnológicas de Santander (UTS)** (Propuesta `65-2026-255`).
 
-> **Estado actual:** **Estándar visual `Premium Fitness Liquid Glass v1.0` consolidado ([docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)), Fase 04 (`F04-A` Frontend — Acceso QR y geolocalización) y Fase 05 (`F05-A` Frontend — Horarios y reservas) implementadas en frontend.** Estado por etapa: **Login aprobado visualmente**, **Dashboard `S01` aprobado provisionalmente** como base evolutiva, **Bloque 02-A, Fase 03, `F04-A` y `F05-A` implementadas** en frontend, **Bloque 02-B, `F04-B` y `F05-B` bloqueados** (pendiente credenciales reales Supabase/Microsoft Entra ID, verificación BD/RLS y contratos/RPCs reales de sede y reservas) y **Fase 06 no iniciada**.
+> **Estado actual:** **Estándar visual `Premium Fitness Liquid Glass v1.0` consolidado ([docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)), `F04-A`, `F05-A` y `F06-A` (Rutinas y progreso físico) implementadas en frontend.** Estado por etapa: **Login aprobado visualmente**, **Dashboard `S01` aprobado provisionalmente** como base evolutiva, **Bloque 02-A, Fase 03, `F04-A`, `F05-A` y `F06-A` implementadas** en frontend, **Bloque 02-B, `F04-B`, `F05-B` y `F06-B` bloqueados** (pendiente credenciales reales Supabase/Microsoft Entra ID, verificación BD/RLS y contratos/RPCs reales) y **Fase 07 no iniciada**.
 
 ---
 

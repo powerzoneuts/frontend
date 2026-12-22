@@ -10,10 +10,12 @@ import 'package:uts_powerzone/features/schedules/domain/entities/schedule_models
 class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
   const DevDemoHomeDashboardRepository({
     this.nextReservationResolver,
+    this.routineTitleResolver,
     this.nowProvider,
   });
 
   final ReservationRecord? Function()? nextReservationResolver;
+  final String Function()? routineTitleResolver;
   final DateTime Function()? nowProvider;
 
   @override
@@ -22,7 +24,9 @@ class DevDemoHomeDashboardRepository implements HomeDashboardRepository {
     String? goalLabel,
   }) async {
     final DateTime now = (nowProvider ?? DateTime.now)();
-    final String routineFocus = (goalLabel != null && goalLabel.isNotEmpty)
+    final String routineFocus = routineTitleResolver != null
+        ? routineTitleResolver!()
+        : (goalLabel != null && goalLabel.isNotEmpty)
         ? 'Plan base: $goalLabel'
         : 'Fuerza e hipertrofia inicial';
 

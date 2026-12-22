@@ -380,7 +380,8 @@ class _SchedulesTabScreenState extends ConsumerState<SchedulesTabScreen>
             description: slot.locationLabel,
             icon: Icons.schedule_rounded,
             badge: PzBadge(
-              label: '${slot.availableSpots}/${slot.maxSpots} cupos conocidos',
+              label:
+                  '${slot.availableSpots} de ${slot.maxSpots} disponibles (último dato)',
               tone: slot.status == SlotStatus.fewSpots
                   ? PzBadgeTone.warning
                   : PzBadgeTone.success,
@@ -719,7 +720,7 @@ class _SlotCard extends StatelessWidget {
       IconData icon,
     ) = switch (slot.status) {
       SlotStatus.available => (
-        '${slot.availableSpots}/${slot.maxSpots} cupos',
+        '${slot.availableSpots} de ${slot.maxSpots} disponibles',
         PzBadgeTone.success,
         Icons.check_circle_outline_rounded,
       ),
